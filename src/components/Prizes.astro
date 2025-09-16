@@ -1,0 +1,343 @@
+---
+---
+<section id="prizes" class="section section-alt">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <h2>🏆 Prizes & Recognition</h2>
+      <p class="section-description">
+        Compete for amazing prizes and join our exclusive community of data professionals
+      </p>
+    </div>
+
+    <div class="prizes-container">
+      <div class="main-prizes grid grid-3">
+        <div class="prize-card card interactive-card prize-first animate-on-scroll">
+          <div class="prize-glow"></div>
+          <div class="prize-rank floating">🥇</div>
+          <h3>1st Place</h3>
+          <div class="prize-amount">$250</div>
+          <div class="prize-bonus">+ Lifetime "Founder Circle" Certificate</div>
+          <div class="prize-features">
+            <div class="feature">🎖️ Exclusive Badge</div>
+            <div class="feature">📜 Digital Certificate</div>
+            <div class="feature">🌟 Website Feature</div>
+          </div>
+        </div>
+
+        <div class="prize-card card interactive-card prize-second animate-on-scroll">
+          <div class="prize-glow"></div>
+          <div class="prize-rank floating">🥈</div>
+          <h3>2nd Place</h3>
+          <div class="prize-amount">$150</div>
+          <div class="prize-bonus">+ Early Beta Access</div>
+          <div class="prize-features">
+            <div class="feature">🚀 Beta Testing</div>
+            <div class="feature">📜 Certificate</div>
+            <div class="feature">💼 Portfolio Feature</div>
+          </div>
+        </div>
+
+        <div class="prize-card card interactive-card prize-third animate-on-scroll">
+          <div class="prize-glow"></div>
+          <div class="prize-rank floating">🥉</div>
+          <h3>3rd Place</h3>
+          <div class="prize-amount">$100</div>
+          <div class="prize-bonus">+ 6-Month Premium Access</div>
+          <div class="prize-features">
+            <div class="feature">⭐ Premium Features</div>
+            <div class="feature">📜 Certificate</div>
+            <div class="feature">🎯 Special Recognition</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="additional-prizes animate-on-scroll">
+        <div class="card">
+          <h3>🏅 Top 10 Finalists</h3>
+          <p>Certificates + Website Feature + Community Recognition</p>
+          <div class="finalist-perks">
+            <span class="perk">📜 Digital Certificate</span>
+            <span class="perk">🌐 Website Showcase</span>
+            <span class="perk">👥 Community Badge</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="all-participants card animate-on-scroll">
+        <div class="participants-header">
+          <h3>🎉 All Participants Receive</h3>
+          <div class="participants-count">Join 1000+ Participants</div>
+        </div>
+        <div class="benefits-grid grid grid-3">
+          <div class="benefit-item interactive-card">
+            <span class="benefit-emoji floating">📜</span>
+            <div class="benefit-content">
+              <span class="benefit-title">Certificate of Participation</span>
+              <span class="benefit-desc">Official recognition for your effort</span>
+            </div>
+          </div>
+          <div class="benefit-item interactive-card">
+            <span class="benefit-emoji floating">🔐</span>
+            <div class="benefit-content">
+              <span class="benefit-title">Closed Beta Access</span>
+              <span class="benefit-desc">Early access to our platform</span>
+            </div>
+          </div>
+          <div class="benefit-item interactive-card">
+            <span class="benefit-emoji floating">🎫</span>
+            <div class="benefit-content">
+              <span class="benefit-title">Launch Discount</span>
+              <span class="benefit-desc">Special pricing when we launch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prize-total animate-on-scroll">
+        <div class="total-card">
+          <div class="total-amount">$500+</div>
+          <div class="total-label">Total Prize Pool</div>
+          <div class="total-desc">Plus exclusive benefits and recognition</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORCE the light theme + readable text inside #prizes -->
+<style is:global>
+  #prizes { background:#f4f5ef !important; }
+  #prizes h1, #prizes h2, #prizes h3, #prizes h4, #prizes h5, #prizes h6 {
+    color:#0e1111 !important; -webkit-text-fill-color:#0e1111 !important; background:none !important;
+  }
+  #prizes p, #prizes li, #prizes .section-description, #prizes .prize-bonus,
+  #prizes .benefit-desc, #prizes .total-desc {
+    color:#5b6168 !important;
+  }
+</style>
+
+<style is:global>
+  /* Force black heading for Prizes & Recognition, regardless of gradients/white themes */
+  section#prizes .text-center > h2,
+  section#prizes h2 {
+    color: #0e1111 !important;
+    -webkit-text-fill-color: #0e1111 !important;
+    background: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+
+</style>
+
+<style>
+  /* Container spacing stays the same; we only restyle surfaces & colors */
+  .section-description {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    font-size: 1.15rem;
+    color: #5b6168; /* dark, readable */
+  }
+
+  .prizes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* Prize cards (light surfaces) */
+  .prize-card {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(14,17,17,.14);
+    background:#fff;                     /* light card */
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(0,0,0,.06);
+    padding: 1.75rem 1.25rem;
+  }
+
+  .prize-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.12) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .prize-card:hover .prize-glow { opacity: 1; }
+
+  /* Light-tinted borders per rank */
+  .prize-first  { border-color: rgba(255, 215, 0,   0.35); }
+  .prize-second { border-color: rgba(192, 192, 192, 0.35); }
+  .prize-third  { border-color: rgba(205, 127, 50,  0.35); }
+
+  .prize-rank {
+    font-size: 3.2rem;
+    margin-bottom: .6rem;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
+  }
+
+  .prize-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: .6rem;
+    color: #0e1111;
+    font-weight: 900;
+  }
+
+  .prize-amount {
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: .35rem;
+  }
+
+  .prize-bonus {
+    color: #5b6168;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .prize-features {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .feature {
+    padding: .75rem;
+    background: #fff;                              /* light item */
+    border-radius: 10px;
+    color: #0e1111;
+    font-size: .95rem;
+    font-weight: 700;
+    border: 1px solid rgba(14,17,17,.12);
+  }
+
+  /* Additional prizes card */
+  .additional-prizes { display: flex; justify-content: center; }
+  .additional-prizes .card {
+    text-align: center;
+    max-width: 520px;
+    border: 1px solid rgba(102, 126, 234, 0.28);
+    background:#fff;                              /* light card */
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(0,0,0,.06);
+  }
+  .additional-prizes h3 { color: #0e1111; margin-bottom: .6rem; font-size: 1.35rem; font-weight: 900; }
+  .additional-prizes p  { color: #5b6168; margin-bottom: 1rem; font-size: 1rem; }
+
+  .finalist-perks { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+  .perk {
+    padding: .5rem 1rem;
+    background: #f8fafc;
+    color: #0e1111;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 800;
+    border: 1px solid rgba(14,17,17,.12);
+  }
+
+  /* All participants (light green tint) */
+  .all-participants {
+    background: linear-gradient(135deg, #f2fff9 0%, #ecfff6 100%);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(0,0,0,.05);
+    padding: 1.75rem;
+  }
+
+  .participants-header { text-align: center; margin-bottom: 1.5rem; }
+  .participants-header h3 {
+    color: #0e1111;
+    margin-bottom: .25rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+  .participants-count { color: #059669; font-weight: 800; font-size: 1rem; }
+
+  .benefits-grid { gap: 1.2rem; }
+  .benefit-item {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 1.4rem;
+    background: #fff;                                 /* light item */
+    border-radius: 14px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    border: 1px solid rgba(14,17,17,.12);
+    box-shadow: 0 8px 18px rgba(0,0,0,.05);
+  }
+  .benefit-item:hover { background:#fff; transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,.08); }
+
+  .benefit-emoji { font-size: 2rem; margin-bottom: .6rem; display: block; }
+  .benefit-title { font-weight: 900; color:#0e1111; font-size: 1rem; }
+  .benefit-desc  { color:#5b6168; font-size:.95rem; }
+
+  /* Total */
+  .prize-total { text-align: center; }
+  .total-card {
+    max-width: 420px; margin: 0 auto; padding: 2rem; text-align: center;
+    border: 1px solid rgba(102, 126, 234, 0.28);
+    background: #fff; /* light card */
+    border-radius: 18px;
+    box-shadow: 0 12px 24px rgba(0,0,0,.07);
+  }
+  .total-amount {
+    font-size: 3rem; font-weight: 900;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; margin-bottom: .4rem;
+  }
+  .total-label { color:#0e1111; font-size: 1.1rem; font-weight: 900; margin-bottom: .25rem; }
+  .total-desc  { color:#5b6168; font-size: .98rem; }
+
+  @media (max-width: 768px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .finalist-perks { flex-direction: column; align-items: center; }
+    .prize-amount { font-size: 2.1rem; }
+    .total-amount { font-size: 2.5rem; }
+  }
+  /* ---- Force "one line heading + line below for info" on benefit cards ---- */
+#prizes .benefit-item{
+  border-radius: 22px;                 /* keep the premium pill look */
+  padding: 2rem 1.8rem;
+}
+
+#prizes .benefit-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .35rem;                         /* space between title and desc */
+}
+
+#prizes .benefit-title{
+  display: block;                      /* puts it on its own line */
+  font-weight: 900;
+  color: #0e1111;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin: 0;                           /* no inline-flow spacing */
+}
+
+#prizes .benefit-desc{
+  display: block;                      /* forces the second line */
+  color: #5b6168;
+  font-size: .98rem;
+  line-height: 1.55;
+  max-width: 32ch;                     /* readable width like your ref */
+  margin: 0;
+}
+
+</style>

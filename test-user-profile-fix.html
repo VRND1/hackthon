@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile Fix Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  </head>
+  <body>
+    <h1>User Profile Fix Test</h1>
+    <div id="results"></div>
+
+    <script>
+      const supabase = createClient(
+        "https://rnwgojmxlvgrtnozxmlc.supabase.co",
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJud2dvam14bHZncnRub3p4bWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTAyNjU1MjksImV4cCI6MjA2NTg0MTUyOX0._gA3hl3QP1pDNUO-4s0ilGgkXot39-G4qt3IqeDlGHw"
+      );
+
+      const resultsDiv = document.getElementById("results");
+
+      async function testUserProfileAccess() {
+        try {
+          // 1. Check authentication
+          const {
+            data: { user },
+            error: authError,
+          } = await supabase.auth.getUser();
+
+          if (authError) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ Auth Error: ${authError.message}</p>`;
+            return;
+          }
+
+          if (!user) {
+            resultsDiv.innerHTML += `<p style="color: orange;">⚠️ No authenticated user found</p>`;
+            return;
+          }
+
+          resultsDiv.innerHTML += `<p style="color: green;">✅ User authenticated: ${user.email}</p>`;
+
+          // 2. Get registration data
+          const { data: registration, error: regError } = await supabase
+            .from("hackathon_registrations")
+            .select("*")
+            .eq("email", user.email)
+            .single();
+
+          if (regError) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ Registration Error: ${regError.message}</p>`;
+            return;
+          }
+
+          if (!registration) {
+            resultsDiv.innerHTML += `<p style="color: orange;">⚠️ No registration found for user</p>`;
+            return;
+          }
+
+          resultsDiv.innerHTML += `<p style="color: green;">✅ Registration found: ${registration.name}</p>`;
+
+          // 3. Test user profile access with maybeSingle (should not error)
+          const { data: userProfile, error: profileError } = await supabase
+            .from("user_profiles")
+            .select("*")
+            .eq("registration_id", registration.id)
+            .maybeSingle();
+
+          if (profileError) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ Profile Error: ${profileError.message}</p>`;
+            return;
+          }
+
+          if (userProfile) {
+            resultsDiv.innerHTML += `<p style="color: green;">✅ User profile found: ${userProfile.first_name} ${userProfile.last_name}</p>`;
+          } else {
+            resultsDiv.innerHTML += `<p style="color: blue;">ℹ️ No user profile found yet (this is normal for new users)</p>`;
+          }
+
+          // 4. Test creating a profile (if one doesn't exist)
+          if (!userProfile) {
+            resultsDiv.innerHTML += `<p style="color: blue;">ℹ️ Testing profile creation...</p>`;
+            
+            const testProfileData = {
+              registration_id: registration.id,
+              user_id: user.id,
+              first_name: "Test",
+              last_name: "User",
+              country: "Test Country",
+              city: "Test City",
+              field_of_study: "Computer Science",
+              school_or_company: "Test University",
+              how_heard_about_us: "social-media",
+              profile_completed: true
+            };
+
+            const { data: newProfile, error: createError } = await supabase
+              .from("user_profiles")
+              .insert([testProfileData])
+              .select()
+              .single();
+
+            if (createError) {
+              resultsDiv.innerHTML += `<p style="color: red;">❌ Profile Creation Error: ${createError.message}</p>`;
+            } else {
+              resultsDiv.innerHTML += `<p style="color: green;">✅ Test profile created successfully</p>`;
+              
+              // Clean up - delete the test profile
+              await supabase
+                .from("user_profiles")
+                .delete()
+                .eq("id", newProfile.id);
+              
+              resultsDiv.innerHTML += `<p style="color: blue;">ℹ️ Test profile cleaned up</p>`;
+            }
+          }
+
+        } catch (error) {
+          resultsDiv.innerHTML += `<p style="color: red;">❌ Unexpected Error: ${error.message}</p>`;
+        }
+      }
+
+      // Run the test
+      testUserProfileAccess();
+    </script>
+  </body>
+</html>

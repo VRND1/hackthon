@@ -1,0 +1,29 @@
+{
+  "name": "DataAnalyzer Pro Hackathon 2025",
+  "short_name": "Hackathon 2025",
+  "description": "A 48-hour virtual hackathon where aspiring data professionals turn raw data into real-world insights using Python.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#667eea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/data sai logo png.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/data sai logo png.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

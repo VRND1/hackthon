@@ -1,0 +1,373 @@
+---
+/**
+ * About / Event Details — light (cream) theme to match Hero.
+ * Expects icons under: src/assets/
+ */
+import aboutImageUrl from '../assets/hero2 copy.png';
+
+import discover from '../assets/discover.png';
+import event from '../assets/event.png';
+
+import date from '../assets/date.png';
+import format from '../assets/format.png';
+import duration from '../assets/duration.png';
+import tool from '../assets/python.png';
+import entryfee from '../assets/Entry Fee 1.png';
+
+import whocanjoin from '../assets/Who Can Join.png';
+import students from '../assets/Students.png';
+import dataanalyst from '../assets/Data Analysts.png';
+import dataenthusiasts from '../assets/Data Enthusiasts.png';
+import globalcommunity from '../assets/Global Community.png';
+
+const aboutSrc        = (aboutImageUrl as any)?.src ?? aboutImageUrl;
+
+const discoverSrc     = (discover as any)?.src ?? discover;
+const eventSrc        = (event as any)?.src ?? event;
+
+const dateSrc         = (date as any)?.src ?? date;
+const formatSrc       = (format as any)?.src ?? format;
+const durationSrc     = (duration as any)?.src ?? duration;
+const toolSrc         = (tool as any)?.src ?? tool;
+const entryFeeSrc     = (entryfee as any)?.src ?? entryfee;
+
+const whoSrc          = (whocanjoin as any)?.src ?? whocanjoin;
+const studentsSrc     = (students as any)?.src ?? students;
+const analystsSrc     = (dataanalyst as any)?.src ?? dataanalyst;
+const enthusiastsSrc  = (dataenthusiasts as any)?.src ?? dataenthusiasts;
+const globalSrc       = (globalcommunity as any)?.src ?? globalcommunity;
+---
+
+<section id="about" class="a-sec reveal">
+  <div class="a-wrap">
+    <div class="a-grid">
+      <!-- LEFT -->
+      <div class="a-left">
+        <!-- Title with icon -->
+        <h3 class="a-title">
+          <img class="a-title__icon" src={discoverSrc} alt="" />
+          Discover the Analyst Within You
+        </h3>
+
+        <p class="a-desc">
+          The DataAnalyzer Pro Hackathon 2025 is a two-day global data challenge for students,
+          analysts, and professionals who love turning numbers into narratives. You'll solve
+          real-world problems using Python — no need for complex setups or our application
+          (still in development). Just you, data, and your analytical mindset.
+        </p>
+
+        <div class="a-ctas">
+          <a href="#register" class="a-btn a-btn--primary">Register Now</a>
+        </div>
+
+        <!-- Subheading for detail chips -->
+        <h4 class="a-subtitle">
+          <img class="a-subtitle__icon" src={eventSrc} alt="" decoding="async" />
+          Event Details
+        </h4>
+
+        <!-- detail chips -->
+        <div class="a-chips">
+          <div class="a-chip">
+            <img class="a-chip__icon-img" src={dateSrc} alt="Calendar" width="22" height="22" loading="lazy" decoding="async" />
+            <div class="a-chip__text">
+              <span class="a-chip__label">Date</span>
+              <span class="a-chip__value">October 24–25, 2025</span>
+            </div>
+          </div>
+
+          <div class="a-chip">
+            <img class="a-chip__icon-img" src={formatSrc} alt="Format" width="22" height="22" loading="lazy" decoding="async" />
+            <div class="a-chip__text">
+              <span class="a-chip__label">Format</span>
+              <span class="a-chip__value">100% Virtual</span>
+            </div>
+          </div>
+
+          <div class="a-chip">
+            <img class="a-chip__icon-img" src={durationSrc} alt="Duration" width="22" height="22" loading="lazy" decoding="async" />
+            <div class="a-chip__text">
+              <span class="a-chip__label">Duration</span>
+              <span class="a-chip__value">48 Hours</span>
+            </div>
+          </div>
+
+          <div class="a-chip">
+            <img class="a-chip__icon-img" src={toolSrc} alt="Python" width="22" height="22" loading="lazy" decoding="async" />
+            <div class="a-chip__text">
+              <span class="a-chip__label">Tools Allowed</span>
+              <span class="a-chip__value"><code>Python</code></span>
+            </div>
+          </div>
+
+          <div class="a-chip">
+            <img class="a-chip__icon-img" src={entryFeeSrc} alt="Entry Fee" width="22" height="22" loading="lazy" decoding="async" />
+            <div class="a-chip__text">
+              <span class="a-chip__label">Entry Fee</span>
+              <span class="a-chip__value">$10.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subheading for who can join -->
+        <h4 class="a-subtitle">
+          <img class="a-subtitle__icon" src={whoSrc} alt="" decoding="async" />
+          Who Can Join
+        </h4>
+
+        <!-- who can join -->
+        <div class="a-people">
+          <div class="a-person">
+            <img class="a-emoji-img" src={studentsSrc} alt="Students" width="26" height="26" loading="lazy" decoding="async" />
+            <div>
+              <div class="a-person__title">Students</div>
+              <div class="a-person__desc">Learn by doing</div>
+            </div>
+          </div>
+
+          <div class="a-person">
+            <img class="a-emoji-img" src={analystsSrc} alt="Data Analysts" width="26" height="26" loading="lazy" decoding="async" />
+            <div>
+              <div class="a-person__title">Data Analysts</div>
+              <div class="a-person__desc">Showcase skills</div>
+            </div>
+          </div>
+
+          <div class="a-person">
+            <img class="a-emoji-img" src={enthusiastsSrc} alt="Data Enthusiasts" width="26" height="26" loading="lazy" decoding="async" />
+            <div>
+              <div class="a-person__title">Data Enthusiasts</div>
+              <div class="a-person__desc">Explore passion</div>
+            </div>
+          </div>
+
+          <div class="a-person">
+            <img class="a-emoji-img" src={globalSrc} alt="Global Community" width="26" height="26" loading="lazy" decoding="async" />
+            <div>
+              <div class="a-person__title">Global Community</div>
+              <div class="a-person__desc">Connect worldwide</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="a-note">
+          <span class="a-note__icon">💡</span>
+          <span class="a-note__text">
+            <strong>Note:</strong> Our platform is still in development — no app usage required!
+          </span>
+        </div>
+      </div>
+
+      <!-- RIGHT visual -->
+      <figure class="a-visual reveal tilt" aria-hidden="true">
+        <img
+          src={aboutSrc}
+          alt="Event illustration"
+          loading="lazy"
+          onerror="this.closest('.a-visual').classList.add('is-fallback'); this.remove();"
+        />
+      </figure>
+    </div>
+
+    <!-- features (kept as emoji since no custom icons were provided) -->
+    <div class="a-features">
+      <div class="a-feature floating">
+        <div class="a-feature__icon">🚀</div>
+        <h4 class="a-feature__title">No Setup Required</h4>
+        <p class="a-feature__desc">
+          Jump straight into analysis with your favorite Python environment
+        </p>
+      </div>
+
+      <div class="a-feature floating">
+        <div class="a-feature__icon">🎯</div>
+        <h4 class="a-feature__title">Real-World Data</h4>
+        <p class="a-feature__desc">
+          Work with authentic datasets that mirror industry challenges
+        </p>
+      </div>
+
+      <div class="a-feature floating">
+        <div class="a-feature__icon">🏆</div>
+        <h4 class="a-feature__title">Global Recognition</h4>
+        <p class="a-feature__desc">
+          Get featured on our platform and build your data science portfolio
+        </p>
+      </div>
+    </div>
+
+    <!-- ambient glows -->
+    <div class="a-glow a-glow--l"></div>
+    <div class="a-glow a-glow--r"></div>
+  </div>
+</section>
+
+<style>
+  /* Fixed light theme (override any global dark styles) */
+  .a-sec{
+    background:#f4f5ef !important; /* same as Hero */
+    color:#0e1111 !important;
+    padding:5.5rem 0 4.5rem;
+    position:relative; overflow:hidden;
+    scroll-margin-top:90px;
+  }
+  .a-wrap{max-width:1200px;margin:0 auto;padding:0 1.25rem;box-sizing:border-box}
+  .a-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;margin-bottom:2.5rem}
+
+  .a-kicker{letter-spacing:2px;font-weight:900;font-size:.9rem;color:#667085 !important;margin:0 0 .5rem}
+
+  /* Title with icon */
+  .a-title{
+    color:#0e1111 !important;
+    font-size:clamp(1.8rem,4.6vw,2.6rem);
+    font-weight:900;
+    margin:0 0 1rem;
+    display:flex; align-items:center; gap:.9rem;
+  }
+  .a-title__icon{
+    width:1.75em; height:1.75em;  /* big & scales with text */
+    flex:0 0 auto; object-fit:contain;
+    transform:translateY(.04em);
+    image-rendering:-webkit-optimize-contrast;
+  }
+  @media (min-width:1024px){
+    .a-title__icon{ width:2em; height:2em; }
+  }
+
+  .a-desc{color:#5b6168 !important;font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.75;margin:0 0 1.3rem}
+
+  /* Subtitles (“Event Details”, “Who Can Join”) */
+  .a-subtitle{
+    color:#0e1111 !important;font-weight:900;font-size:1.1rem;letter-spacing:.3px;
+    margin:1.1rem 0 .6rem; display:flex; align-items:center; gap:.6rem;
+  }
+  .a-subtitle__icon{
+    width:32px !important; height:32px !important;  /* bigger as requested */
+    object-fit:contain; flex:0 0 auto; transform:translateY(.06em);
+  }
+  @media (min-width:1024px){
+    .a-subtitle__icon{ width:36px !important; height:36px !important; }
+  }
+
+  .a-ctas{margin-bottom:1rem}
+  .a-btn{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.3rem;border-radius:12px;font-weight:900;text-decoration:none;border:1.5px solid transparent;line-height:1;transition:transform .18s, box-shadow .18s, background .18s}
+  .a-btn--primary{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    color:#fff;
+    border:none;
+    box-shadow:0 10px 22px rgba(0,0,0,.18)
+  }
+  .a-btn--primary:hover{transform:translateY(-1px);box-shadow:0 16px 28px rgba(0,0,0,.22)}
+
+  /* Chips */
+  .a-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem;margin:.4rem 0 1.6rem}
+  @media (min-width:860px){.a-chips{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  .a-chip{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.7rem;padding:1rem 1.1rem;border-radius:14px;background:#fff;border:1px solid rgba(14,17,17,.14);box-shadow:0 10px 22px rgba(0,0,0,.06)}
+  .a-chip__icon-img{width:22px;height:22px;object-fit:contain;display:block}
+  .a-chip__label{display:block;font-size:.85rem;color:#7a8086;font-weight:800;letter-spacing:.3px}
+  .a-chip__value{display:block;font-size:1.05rem;color:#0e1111;font-weight:900}
+  .a-chip code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:900;color:#0e1111}
+
+  /* People */
+  .a-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem;margin:.4rem 0 1.1rem}
+  .a-person{display:flex;gap:.8rem;align-items:center;padding:1rem 1.1rem;border-radius:14px;background:#fff;border:1px solid rgba(14,17,17,.14);box-shadow:0 10px 22px rgba(0,0,0,.06);transition:transform .18s, box-shadow .18s}
+  .a-person:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,0,0,.09)}
+  .a-emoji-img{width:26px;height:26px;object-fit:contain;display:block}
+  .a-person__title{color:#0e1111;font-weight:900}
+  .a-person__desc{color:#5b6168;font-size:.95rem}
+  @media (max-width:720px){.a-people{grid-template-columns:1fr}}
+
+  /* Note */
+  .a-note{display:flex;gap:.7rem;align-items:center;margin-top:.5rem;padding:1rem 1.1rem;border-radius:12px;background:#fff7e6;border:1px solid #ffe2a8;box-shadow:0 6px 14px rgba(0,0,0,.04)}
+  .a-note__icon{font-size:1.2rem}
+  .a-note__text{color:#7a5c14}
+  .a-note__text strong{color:#c27c00}
+
+  /* Right visual */
+/* Make .a-visual behave like a plain image wrapper */
+.a-visual{
+  margin:0;
+  position:relative;
+  overflow:visible;
+  background:none !important;      /* no card bg */
+  border:none !important;          /* no border */
+  border-radius:0 !important;      /* no rounded card edges */
+  box-shadow:none !important;      /* no drop shadow */
+  transform:none !important;
+  transition:none !important;
+}
+
+/* Let the image show naturally */
+.a-visual img{
+  display:block;
+  width:100%;                      /* or remove if you want native width */
+  height:auto;
+  object-fit:contain;              /* don’t crop */
+  aspect-ratio:auto;               /* cancel forced 16/12 */
+  background:transparent;
+  border-radius:0;                 /* keep square corners on the image */
+}
+
+/* Remove fallback/hover effects */
+.a-visual.is-fallback{ background:none !important; }
+.a-visual:hover{ box-shadow:none !important; transform:none !important; }
+
+/* If you had any overlay pseudo-elements, kill them too */
+.a-visual::before,
+.a-visual::after{ content:none !important; }
+
+
+
+  /* Features */
+  .a-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+  @media (max-width:960px){.a-features{grid-template-columns:1fr}}
+  .a-feature{background:#fff;border:1px solid rgba(14,17,17,.14);border-radius:18px;padding:1.6rem;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.06);transition:transform .2s, box-shadow .2s}
+  .a-feature:hover{transform:translateY(-4px);box-shadow:0 18px 32px rgba(0,0,0,.09)}
+  .a-feature__icon{font-size:1.8rem;margin-bottom:.6rem}
+  .a-feature h4{color:#0e1111;margin:.25rem 0 .5rem;font-size:1.05rem;font-weight:900}
+  .a-feature p{color:#5b6168;margin:0}
+
+  /* Ambient glows */
+  .a-glow{position:absolute;filter:blur(32px);opacity:.45;pointer-events:none}
+  .a-glow--l{width:340px;height:340px;border-radius:50%;left:-80px;top:120px;background:radial-gradient(circle at 35% 35%, rgba(99,102,241,.35), transparent 60%)}
+  .a-glow--r{width:260px;height:260px;border-radius:50%;right:-60px;bottom:40px;background:radial-gradient(circle at 65% 65%, rgba(139,92,246,.35), transparent 60%)}
+
+  /* Reveal (safe defaults: visible even if JS fails) */
+  .reveal{opacity:1;transform:none}
+  .reveal.will{opacity:0;transform:translateY(20px);transition:opacity .6s, transform .6s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+
+<script is:inline>
+  // Progressive reveal - prevent multiple execution
+  if (!window.aboutScriptLoaded) {
+    window.aboutScriptLoaded = true;
+    
+    const els = document.querySelectorAll('.reveal');
+    els.forEach(el => el.classList.add('will'));
+    const intersectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.classList.remove('will');
+        intersectionObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => intersectionObserver.observe(el));
+
+  // Subtle tilt on the visual card
+  const card = document.querySelector('.a-visual.tilt');
+  if (card) {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateX(0) rotateY(0)';
+    });
+  }
+  }
+</script>

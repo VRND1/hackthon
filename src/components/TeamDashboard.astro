@@ -1,0 +1,1676 @@
+---
+import TeamSubmission from './TeamSubmission.astro';
+---
+
+<section class="team-dashboard">
+	<div class="container">
+		<div class="dashboard-header">
+			<h2>🏆 Team Dashboard</h2>
+			<p>Manage your team and submit your hackathon project</p>
+		</div>
+
+		<div class="dashboard-content">
+			<!-- Team Info Card -->
+			<div class="team-info-card card glass">
+				<div class="team-header">
+					<h3 id="teamName">Loading...</h3>
+					<div class="team-status" id="teamStatus">
+						<span class="status-indicator"></span>
+						<span class="status-text">Active</span>
+					</div>
+				</div>
+				
+				<div class="team-details">
+					<div class="detail-item">
+						<span class="detail-label">Members:</span>
+						<span class="detail-value" id="memberCount">-</span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">Leader:</span>
+						<span class="detail-value" id="teamLeader">-</span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">Created:</span>
+						<span class="detail-value" id="teamCreated">-</span>
+					</div>
+				</div>
+
+				<div class="team-actions">
+					<button id="manageTeamBtn" class="btn btn-outline">Manage Team</button>
+					<button id="submitProjectBtn" class="btn btn-primary" disabled style="opacity: 0.5; cursor: not-allowed;">
+						📁 Submit Project (Temporarily Disabled)
+					</button>
+				</div>
+			</div>
+
+			<!-- Team Members -->
+			<div class="team-members-card card glass">
+				<h3>👥 Team Members</h3>
+				<div class="members-list" id="membersList">
+					<div class="loading-state">Loading team members...</div>
+				</div>
+			</div>
+
+			<!-- Project Submission Status -->
+			<div class="submission-status-card card glass">
+				<h3>📋 Project Submission</h3>
+				<div class="submission-overview" id="submissionOverview">
+					<div class="submission-item">
+						<span class="submission-icon">📄</span>
+						<div class="submission-info">
+							<span class="submission-label">Executive Summary</span>
+							<span class="submission-status" id="executiveSummaryStatus">Not uploaded</span>
+						</div>
+					</div>
+					<div class="submission-item">
+						<span class="submission-icon">📊</span>
+						<div class="submission-info">
+							<span class="submission-label">Presentation Slides</span>
+							<span class="submission-status" id="presentationSlidesStatus">Not uploaded</span>
+						</div>
+					</div>
+					<div class="submission-item">
+						<span class="submission-icon">🐍</span>
+						<div class="submission-info">
+							<span class="submission-label">Python Code</span>
+							<span class="submission-status" id="pythonCodeStatus">Not uploaded</span>
+						</div>
+					</div>
+					<div class="submission-item">
+						<span class="submission-icon">🎥</span>
+						<div class="submission-info">
+							<span class="submission-label">Video Presentation</span>
+							<span class="submission-status" id="videoPresentationStatus">Not uploaded</span>
+						</div>
+					</div>
+				</div>
+				
+				<div class="submission-actions">
+					<div class="submission-deadline">
+						<span class="deadline-icon">⏰</span>
+						<span class="deadline-text">Deadline: October 25, 2025 at 11:59 PM</span>
+					</div>
+					<div class="submission-notice" style="color: #ff6b6b; font-weight: 600; margin-bottom: 1rem;">
+						🚫 Project submissions are temporarily disabled
+					</div>
+					<button id="openSubmissionBtn" class="btn btn-primary" disabled style="opacity: 0.5; cursor: not-allowed;">
+						📁 Manage Submissions (Temporarily Disabled)
+					</button>
+				</div>
+			</div>
+
+			<!-- Team Chat -->
+			<div class="team-chat-card card glass">
+				<div class="chat-header">
+					<h3>💬 Team Chat</h3>
+					<div class="chat-status" id="chatStatus">
+						<span class="status-indicator offline"></span>
+						<span class="status-text">Coming Soon</span>
+					</div>
+				</div>
+				
+				<div class="chat-container">
+					<div class="chat-messages" id="chatMessages">
+						<div class="no-messages">
+							<p>🚧 Team chat is coming soon!</p>
+							<p>Chat functionality will be available after deployment.</p>
+						</div>
+					</div>
+					
+					<div class="chat-input-container">
+						<div class="chat-input-wrapper">
+							<input 
+								type="text" 
+								id="chatInput" 
+								placeholder="Type your message..." 
+								maxlength="500"
+								class="chat-input"
+							>
+							<button id="sendMessageBtn" class="btn btn-primary chat-send-btn">
+								📤 Send
+							</button>
+						</div>
+						<div class="chat-char-count" id="charCount">0/500</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Team Submission Modal -->
+		<TeamSubmission />
+	</div>
+</section>
+
+<script is:inline>
+	let currentUser = null;
+	let currentTeam = null;
+	let currentSubmission = null;
+	let chatMessages = [];
+	let chatSubscription = null;
+
+	// Initialize dashboard
+	document.addEventListener('DOMContentLoaded', async () => {
+		// Load Supabase client if not available
+		if (!window.supabase) {
+			const script = document.createElement('script');
+			script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+			script.onload = function() {
+				window.supabase = supabase.createClient(
+					'https://rnwgojmxlvgrtnozxmlc.supabase.co',
+					'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJud2dvam14bHZncnRub3p4bWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTAyNjU1MjksImV4cCI6MjA2NTg0MTUyOX0._gA3hl3QP1pDNUO-4s0ilGgkXot39-G4qt3IqeDlGHw'
+				);
+				initializeDashboard();
+			};
+			document.head.appendChild(script);
+		} else {
+			initializeDashboard();
+		}
+	});
+
+	async function initializeDashboard() {
+		console.log('🚀 Initializing dashboard...');
+		console.log('🔗 Supabase client available:', !!window.supabase);
+		
+		if (!window.supabase) {
+			console.error('❌ Supabase client not available');
+			showErrorMessage('Database connection not available');
+			return;
+		}
+		
+		await loadUserAndTeam();
+		setupEventListeners();
+	}
+
+	// Load user and team data
+	async function loadUserAndTeam() {
+		try {
+			console.log('🔍 Starting to load user and team data...');
+			
+			// Get current user
+			const { data: { user }, error: userError } = await window.supabase.auth.getUser();
+			console.log('👤 User auth result:', { user: user?.id, error: userError });
+			
+			if (userError || !user) {
+				console.log('❌ User not authenticated, redirecting to signup');
+				window.location.href = '/signup'; // Redirect to signup if not authenticated
+				return;
+			}
+			currentUser = user;
+
+			// Get user profile and team
+			const { data: profile, error: profileError } = await window.supabase
+				.from('user_profiles')
+				.select('*')
+				.eq('user_id', user.id)
+				.single();
+
+			console.log('👤 User profile result:', { profile, error: profileError });
+
+			if (profileError) {
+				console.log('❌ Profile error:', profileError);
+				showNoTeamMessage();
+				return;
+			}
+			
+			if (!profile) {
+				console.log('❌ No profile found');
+				showNoTeamMessage();
+				return;
+			}
+			
+			if (!profile.team_id) {
+				console.log('❌ User has no team_id');
+				showNoTeamMessage();
+				return;
+			}
+
+			// Get team details
+			const { data: team, error: teamError } = await window.supabase
+				.from('teams')
+				.select('*')
+				.eq('id', profile.team_id)
+				.single();
+
+			console.log('🏆 Team result:', { team, error: teamError });
+
+			if (teamError || !team) {
+				console.log('❌ Team error or not found:', teamError);
+				showNoTeamMessage();
+				return;
+			}
+
+			currentTeam = team;
+			console.log('✅ Successfully loaded team:', team.name);
+			
+			await loadTeamDetails();
+			// await loadSubmissionStatus(); // Temporarily disabled until table is created
+			// Initialize chat functionality
+			await initializeChat();
+
+		} catch (error) {
+			console.error('Error loading user and team:', error);
+			showErrorMessage('Failed to load team information');
+		}
+	}
+
+	// Load detailed team information
+	async function loadTeamDetails() {
+		if (!currentTeam) {
+			console.log('❌ No current team to load details for');
+			return;
+		}
+
+		try {
+			console.log('👥 Loading team members for team:', currentTeam.id);
+			
+			// Get team members
+			const { data: members, error } = await window.supabase
+				.from('user_profiles')
+				.select('first_name, last_name, profile_picture_url')
+				.eq('team_id', currentTeam.id);
+
+			console.log('👥 Team members result:', { members, error });
+
+			if (error) {
+				console.error('Error loading team members:', error);
+			}
+
+			// Update UI
+			updateTeamInfo(currentTeam);
+			updateMembersList(members || []);
+
+		} catch (error) {
+			console.error('Error loading team details:', error);
+		}
+	}
+
+	// Load submission status
+	async function loadSubmissionStatus() {
+		if (!currentTeam) return;
+
+		try {
+			console.log('📋 Loading submission status for team:', currentTeam.id);
+			
+			// Try to get submission with proper error handling
+			let submission = null;
+			let error = null;
+			
+			try {
+				const result = await window.supabase
+					.from('team_submissions')
+					.select('*')
+					.eq('team_id', currentTeam.id)
+					.single();
+				
+				submission = result.data;
+				error = result.error;
+				console.log('📋 Submission query result:', { submission, error });
+			} catch (err) {
+				console.error('Error fetching submission:', err);
+				error = err;
+			}
+
+			// Handle the case where no submission exists yet (this is normal for new teams)
+			if (error && (error.code === 'PGRST116' || error.message?.includes('relation "team_submissions" does not exist'))) {
+				console.log('📋 No submission found or table does not exist yet');
+				submission = null;
+				error = null;
+			} else if (error) {
+				console.log('📋 Submission error:', error);
+				// Don't throw error, just log it and continue
+			}
+
+			currentSubmission = submission;
+			updateSubmissionStatus(submission);
+
+		} catch (error) {
+			console.error('Error loading submission status:', error);
+		}
+	}
+
+	// Update team info display
+	function updateTeamInfo(team) {
+		console.log('🔄 Updating team info UI with:', team);
+		
+		const teamName = document.getElementById('teamName');
+		const memberCount = document.getElementById('memberCount');
+		const teamLeader = document.getElementById('teamLeader');
+		const teamCreated = document.getElementById('teamCreated');
+
+		if (teamName) {
+			teamName.textContent = team.name;
+			console.log('✅ Updated team name:', team.name);
+		}
+		if (memberCount) {
+			memberCount.textContent = `1/${team.max_members}`; // We'll update this when we get member count
+			console.log('✅ Updated member count');
+		}
+		if (teamLeader) {
+			teamLeader.textContent = 'Team Leader'; // We'll update this when we get leader info
+			console.log('✅ Updated team leader');
+		}
+		if (teamCreated) {
+			const date = new Date(team.created_at);
+			teamCreated.textContent = date.toLocaleDateString();
+			console.log('✅ Updated team created date');
+		}
+	}
+
+	// Update members list
+	function updateMembersList(members) {
+		console.log('🔄 Updating members list with:', members);
+		
+		const membersList = document.getElementById('membersList');
+		if (!membersList) {
+			console.log('❌ Members list element not found');
+			return;
+		}
+
+		if (members.length === 0) {
+			membersList.innerHTML = '<div class="no-members">No members found</div>';
+			console.log('✅ Updated members list - no members');
+			return;
+		}
+
+		membersList.innerHTML = members.map(member => {
+			const fullName = `${member.first_name || ''} ${member.last_name || ''}`.trim();
+			
+			return `
+				<div class="member-item" style="color: black !important;">
+					<div class="member-info" style="color: black !important;">
+						<span class="member-name" style="color: black !important;">${fullName || 'Team Member'}</span>
+						<span class="member-role" style="color: black !important;">Team Member</span>
+					</div>
+				</div>
+			`;
+		}).join('');
+	}
+
+	// Update submission status
+	function updateSubmissionStatus(submission) {
+		const statusElements = {
+			executiveSummaryStatus: submission?.executive_summary_url,
+			presentationSlidesStatus: submission?.presentation_slides_url,
+			pythonCodeStatus: submission?.python_code_url,
+			videoPresentationStatus: submission?.video_presentation_url
+		};
+
+		Object.entries(statusElements).forEach(([elementId, hasFile]) => {
+			const element = document.getElementById(elementId);
+			if (element) {
+				element.textContent = hasFile ? 'Uploaded ✅' : 'Not uploaded';
+				element.className = `submission-status ${hasFile ? 'uploaded' : 'not-uploaded'}`;
+			}
+		});
+	}
+
+	// Setup event listeners
+	function setupEventListeners() {
+		const submitProjectBtn = document.getElementById('submitProjectBtn');
+		const openSubmissionBtn = document.getElementById('openSubmissionBtn');
+		const manageTeamBtn = document.getElementById('manageTeamBtn');
+		const sendMessageBtn = document.getElementById('sendMessageBtn');
+		const chatInput = document.getElementById('chatInput');
+
+		if (submitProjectBtn) {
+			submitProjectBtn.addEventListener('click', () => {
+				if (currentTeam && window.initializeTeamSubmission) {
+					window.initializeTeamSubmission(currentTeam.id);
+				}
+			});
+		}
+
+		if (openSubmissionBtn) {
+			openSubmissionBtn.addEventListener('click', () => {
+				if (currentTeam && window.initializeTeamSubmission) {
+					window.initializeTeamSubmission(currentTeam.id);
+				}
+			});
+		}
+
+		if (manageTeamBtn) {
+			manageTeamBtn.addEventListener('click', () => {
+				showTeamManagementModal();
+			});
+		}
+
+		// Chat event listeners
+		if (sendMessageBtn) {
+			sendMessageBtn.addEventListener('click', sendChatMessage);
+		}
+
+		if (chatInput) {
+			chatInput.addEventListener('keypress', (e) => {
+				if (e.key === 'Enter' && !e.shiftKey) {
+					e.preventDefault();
+					sendChatMessage();
+				}
+			});
+
+			chatInput.addEventListener('input', updateCharCount);
+		}
+	}
+
+	// Show no team message
+	function showNoTeamMessage() {
+		const dashboardContent = document.querySelector('.dashboard-content');
+		if (dashboardContent) {
+			dashboardContent.innerHTML = `
+				<div class="no-team-message card glass">
+					<h3>👥 No Team Found</h3>
+					<p>You need to be part of a team to access the team dashboard.</p>
+					<div class="no-team-actions">
+						<a href="/teams" class="btn btn-primary">Browse Teams</a>
+						<a href="/create-team" class="btn btn-outline">Create Team</a>
+					</div>
+				</div>
+			`;
+		}
+	}
+
+	// Show team management modal
+	async function showTeamManagementModal() {
+		// First, get the current user's profile to check if they're the leader
+		let isTeamLeader = false;
+		try {
+			const { data: userProfile, error } = await window.supabase
+				.from('user_profiles')
+				.select('id, user_id')
+				.eq('user_id', currentUser.id)
+				.single();
+				
+			if (!error && userProfile) {
+				isTeamLeader = userProfile.id === currentTeam.leader_user_profile_id;
+			}
+		} catch (error) {
+			console.error('Error checking team leader status:', error);
+		}
+
+		// Create modal HTML
+		const modalHTML = `
+			<div id="teamManagementModal" class="modal-overlay">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h3>👥 Manage Team</h3>
+						<button class="modal-close" onclick="closeTeamManagementModal()">&times;</button>
+					</div>
+					<div class="modal-body">
+						<div class="team-info-section">
+							<h4>Team Information</h4>
+							<p><strong>Name:</strong> ${currentTeam?.name || 'Unknown'}</p>
+							<p><strong>Description:</strong> ${currentTeam?.description || 'No description'}</p>
+							<p><strong>Max Members:</strong> ${currentTeam?.max_members || 'Unknown'}</p>
+						</div>
+						
+						<div class="team-members-section">
+							<h4>Team Members</h4>
+							<div id="teamMembersList">
+								<p>Loading team members...</p>
+							</div>
+						</div>
+						
+						<div class="team-actions-section">
+							<h4>Team Actions</h4>
+							<div class="action-buttons">
+								<button class="btn btn-outline" onclick="copyTeamCode()">
+									📋 Copy Team Code
+								</button>
+								<button class="btn btn-outline" onclick="leaveTeam()">
+									🚪 Leave Team
+								</button>
+								${isTeamLeader ? `
+									<button class="btn btn-danger" onclick="deleteTeam()">
+										🗑️ Delete Team
+									</button>
+								` : ''}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		`;
+		
+		// Add modal to page
+		document.body.insertAdjacentHTML('beforeend', modalHTML);
+		
+		// Load team members
+		loadTeamMembersForModal();
+	}
+
+	// Close team management modal
+	window.closeTeamManagementModal = function() {
+		const modal = document.getElementById('teamManagementModal');
+		if (modal) {
+			modal.remove();
+		}
+	};
+
+	// Load team members for modal
+	async function loadTeamMembersForModal() {
+		try {
+			const { data: members, error } = await window.supabase
+				.from('user_profiles')
+				.select('first_name, last_name, profile_picture_url, user_id')
+				.eq('team_id', currentTeam.id);
+
+			if (error) {
+				console.error('Error loading team members:', error);
+				return;
+			}
+
+			const membersList = document.getElementById('teamMembersList');
+			if (membersList) {
+				if (members.length === 0) {
+					membersList.innerHTML = '<p>No members found</p>';
+					return;
+				}
+
+				membersList.innerHTML = members.map(member => {
+					const fullName = `${member.first_name || ''} ${member.last_name || ''}`.trim();
+					const isLeader = member.user_id === currentTeam.leader_user_profile_id;
+					return `
+						<div class="member-item" style="color: black !important;">
+							<div class="member-info" style="color: black !important;">
+								<span class="member-name" style="color: black !important;">${fullName || 'Team Member'}${isLeader ? ' <span class="leader-badge">Leader</span>' : ''}</span>
+							</div>
+						</div>
+					`;
+				}).join('');
+			}
+		} catch (error) {
+			console.error('Error loading team members for modal:', error);
+		}
+	}
+
+	// Copy team code
+	window.copyTeamCode = function() {
+		if (currentTeam) {
+			navigator.clipboard.writeText(currentTeam.name).then(() => {
+				alert('Team name copied to clipboard! Share this with others to invite them.');
+			}).catch(() => {
+				alert('Team name: ' + currentTeam.name);
+			});
+		}
+	};
+
+	// Leave team
+	window.leaveTeam = function() {
+		if (confirm('Are you sure you want to leave this team?')) {
+			// Implement leave team logic
+			alert('Leave team functionality will be implemented soon!');
+		}
+	};
+
+	// Delete team
+	window.deleteTeam = function() {
+		if (confirm('Are you sure you want to delete this team? This action cannot be undone.')) {
+			// Implement delete team logic
+			alert('Delete team functionality will be implemented soon!');
+		}
+	};
+
+	// Show error message
+	function showErrorMessage(message) {
+		const dashboardContent = document.querySelector('.dashboard-content');
+		if (dashboardContent) {
+			dashboardContent.innerHTML = `
+				<div class="error-message card glass">
+					<h3>❌ Error</h3>
+					<p>${message}</p>
+					<button onclick="location.reload()" class="btn btn-outline">Retry</button>
+				</div>
+			`;
+		}
+	}
+
+	// Chat functionality
+	async function initializeChat() {
+		if (!currentTeam) return;
+
+		try {
+			await loadChatMessages();
+			setupChatSubscription();
+		} catch (error) {
+			console.error('Error initializing chat:', error);
+		}
+	}
+
+	async function loadChatMessages() {
+		if (!currentTeam || !window.supabase) return;
+
+		try {
+			// Get the current session to get the JWT token
+			const { data: { session }, error: sessionError } = await window.supabase.auth.getSession();
+			if (sessionError || !session) {
+				console.error('No active session:', sessionError);
+				return;
+			}
+
+			const response = await fetch(
+				`https://rnwgojmxlvgrtnozxmlc.supabase.co/functions/v1/get-chat-messages?team_id=${currentTeam.id}&limit=50`,
+				{
+					method: 'GET',
+					headers: {
+						'Authorization': `Bearer ${session.access_token}`,
+						'Content-Type': 'application/json',
+					},
+				}
+			);
+
+			const result = await response.json();
+			
+			if (result.success) {
+				chatMessages = result.data;
+				updateChatDisplay();
+			} else {
+				console.error('Error loading chat messages:', result.error);
+			}
+		} catch (error) {
+			console.error('Error loading chat messages:', error);
+		}
+	}
+
+	function setupChatSubscription() {
+		if (!currentTeam || !window.supabase) return;
+
+		// Subscribe to new chat messages
+		chatSubscription = window.supabase
+			.channel(`team-chat-${currentTeam.id}`)
+			.on(
+				'postgres_changes',
+				{
+					event: 'INSERT',
+					schema: 'public',
+					table: 'team_chat_messages',
+					filter: `team_id=eq.${currentTeam.id}`
+				},
+				(payload) => {
+					// Add new message to chat
+					const newMessage = payload.new;
+					// Get sender info
+					window.supabase
+						.from('user_profiles')
+						.select('first_name, last_name, profile_picture_url')
+						.eq('id', newMessage.sender_user_profile_id)
+						.single()
+						.then(({ data: sender }) => {
+							if (sender) {
+								const formattedMessage = {
+									...newMessage,
+									sender_name: `${sender.first_name} ${sender.last_name}`,
+									sender_avatar: sender.profile_picture_url
+								};
+								chatMessages.push(formattedMessage);
+								updateChatDisplay();
+								scrollToBottom();
+							}
+						});
+				}
+			)
+			.subscribe();
+	}
+
+	async function sendChatMessage() {
+		const chatInput = document.getElementById('chatInput');
+		const sendBtn = document.getElementById('sendMessageBtn');
+		
+		if (!chatInput || !currentTeam || !window.supabase) return;
+
+		const message = chatInput.value.trim();
+		if (!message) return;
+
+		// Disable input while sending
+		chatInput.disabled = true;
+		sendBtn.disabled = true;
+		sendBtn.textContent = 'Sending...';
+
+		try {
+			// Get the current session to get the JWT token
+			const { data: { session }, error: sessionError } = await window.supabase.auth.getSession();
+			if (sessionError || !session) {
+				console.error('No active session:', sessionError);
+				alert('Please log in again to send messages');
+				return;
+			}
+
+			const response = await fetch(
+				`https://rnwgojmxlvgrtnozxmlc.supabase.co/functions/v1/send-chat-message`,
+				{
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'Authorization': `Bearer ${session.access_token}`,
+					},
+					body: JSON.stringify({
+						team_id: currentTeam.id,
+						message: message,
+						message_type: 'text'
+					}),
+				}
+			);
+
+			const result = await response.json();
+			
+			if (result.success) {
+				chatInput.value = '';
+				updateCharCount();
+				// Message will be added via subscription
+			} else {
+				console.error('Error sending message:', result.error);
+				alert('Failed to send message: ' + result.error);
+			}
+		} catch (error) {
+			console.error('Error sending message:', error);
+			alert('Failed to send message. Please try again.');
+		} finally {
+			// Re-enable input
+			chatInput.disabled = false;
+			sendBtn.disabled = false;
+			sendBtn.textContent = '📤 Send';
+			chatInput.focus();
+		}
+	}
+
+	function updateChatDisplay() {
+		const chatMessagesContainer = document.getElementById('chatMessages');
+		if (!chatMessagesContainer) return;
+
+		if (chatMessages.length === 0) {
+			chatMessagesContainer.innerHTML = `
+				<div class="no-messages">
+					<p>No messages yet. Start the conversation!</p>
+				</div>
+			`;
+			return;
+		}
+
+		chatMessagesContainer.innerHTML = chatMessages.map(message => {
+			const isOwnMessage = message.sender_profile_id === currentUser?.id;
+			const messageTime = new Date(message.created_at).toLocaleTimeString([], { 
+				hour: '2-digit', 
+				minute: '2-digit' 
+			});
+			
+			return `
+				<div class="chat-message ${isOwnMessage ? 'own-message' : 'other-message'}">
+					<div class="message-content">
+						<div class="message-header">
+							<span class="sender-name">${message.sender_name}</span>
+							<span class="message-time">${messageTime}</span>
+							${message.is_edited ? '<span class="edited-indicator">(edited)</span>' : ''}
+						</div>
+						<div class="message-text">${escapeHtml(message.message)}</div>
+					</div>
+				</div>
+			`;
+		}).join('');
+
+		scrollToBottom();
+	}
+
+	function updateCharCount() {
+		const chatInput = document.getElementById('chatInput');
+		const charCount = document.getElementById('charCount');
+		
+		if (chatInput && charCount) {
+			const count = chatInput.value.length;
+			charCount.textContent = `${count}/2000`;
+			
+			if (count > 1800) {
+				charCount.style.color = '#ff6b6b';
+			} else if (count > 1500) {
+				charCount.style.color = '#f59e0b';
+			} else {
+				charCount.style.color = '#6b7280';
+			}
+		}
+	}
+
+	function scrollToBottom() {
+		const chatMessagesContainer = document.getElementById('chatMessages');
+		if (chatMessagesContainer) {
+			chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+		}
+	}
+
+	function escapeHtml(text) {
+		const div = document.createElement('div');
+		div.textContent = text;
+		return div.innerHTML;
+	}
+
+	// Cleanup subscription when page unloads
+	window.addEventListener('beforeunload', () => {
+		if (chatSubscription) {
+			window.supabase.removeChannel(chatSubscription);
+		}
+	});
+</script>
+
+<style>
+	/* Modal Styles - Must be at the top for proper z-index */
+	#teamManagementModal.modal-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.8);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 10000;
+		backdrop-filter: blur(10px);
+	}
+
+	#teamManagementModal .modal-content {
+		background: #f4f5ef !important;
+		backdrop-filter: blur(20px);
+		border: 2px solid #000000 !important;
+		border-radius: 24px !important;
+		padding: 0 !important;
+		max-width: 750px !important;
+		width: 95% !important;
+		max-height: 85vh !important;
+		overflow-y: auto;
+		position: relative;
+		box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.1) !important;
+		display: flex !important;
+		flex-direction: column !important;
+		margin: auto !important;
+		text-align: center !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	#teamManagementModal .modal-header {
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		padding: 2.5rem 2rem 2rem 2rem !important;
+		border-bottom: 2px solid rgba(0, 0, 0, 0.15) !important;
+		background: rgba(255, 255, 255, 0.1) !important;
+		border-radius: 24px 24px 0 0 !important;
+		position: relative;
+		width: 100% !important;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+	}
+
+	.modal-header h3 {
+		color: black !important;
+		margin: 0;
+		font-size: 1.8rem;
+		font-weight: 700;
+		text-align: center;
+		letter-spacing: 0.5px;
+	}
+
+	.modal-close {
+		background: rgba(0, 0, 0, 0.05);
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		color: black;
+		font-size: 1.8rem;
+		cursor: pointer;
+		padding: 0;
+		width: 45px;
+		height: 45px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		transition: all 0.3s ease;
+		position: absolute;
+		right: 2rem;
+		top: 50%;
+		transform: translateY(-50%);
+		font-weight: 600;
+	}
+
+	.modal-close:hover {
+		background: rgba(0, 0, 0, 0.15);
+		border-color: rgba(0, 0, 0, 0.2);
+		transform: translateY(-50%) scale(1.05);
+	}
+
+	#teamManagementModal .modal-body {
+		color: black !important;
+		padding: 2.5rem 2rem !important;
+		flex: 1;
+		display: flex !important;
+		flex-direction: column !important;
+		gap: 2.5rem !important;
+		align-items: center !important;
+		justify-content: center !important;
+		text-align: center !important;
+		width: 100% !important;
+		box-sizing: border-box;
+	}
+
+	#teamManagementModal .team-info-section,
+	#teamManagementModal .team-members-section,
+	#teamManagementModal .team-actions-section {
+		background: rgba(255, 255, 255, 0.4) !important;
+		border: 2px solid rgba(0, 0, 0, 0.15) !important;
+		border-radius: 20px !important;
+		padding: 2rem !important;
+		margin: 0 auto !important;
+		box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+		width: 100% !important;
+		max-width: 550px !important;
+		text-align: center !important;
+		position: relative;
+		overflow: hidden;
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: center !important;
+	}
+	
+	.team-info-section::before,
+	.team-members-section::before,
+	.team-actions-section::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+	}
+
+	.team-info-section h4,
+	.team-members-section h4,
+	.team-actions-section h4 {
+		color: black !important;
+		margin-bottom: 1.5rem;
+		font-size: 1.4rem;
+		font-weight: 700;
+		border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+		padding-bottom: 0.75rem;
+		text-align: center;
+		letter-spacing: 0.3px;
+	}
+
+	#teamManagementModal .team-info-section p {
+		margin: 0 auto 1rem auto !important;
+		color: black !important;
+		font-size: 1.1rem !important;
+		line-height: 1.7 !important;
+		padding: 0.75rem 0 !important;
+		text-align: center !important;
+		font-weight: 500 !important;
+		width: 100% !important;
+	}
+
+	#teamManagementModal .action-buttons {
+		display: flex !important;
+		flex-direction: column !important;
+		gap: 1.25rem !important;
+		margin: 1.5rem auto 0 auto !important;
+		align-items: center !important;
+		width: 100% !important;
+		max-width: 300px !important;
+	}
+
+	.btn-danger {
+		background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+		color: white;
+	}
+
+	.btn-danger:hover {
+		background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+	}
+
+	/* Modal member items */
+	.member-item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1rem;
+		background: rgba(255, 255, 255, 0.4);
+		border-radius: 12px;
+		margin: 0 auto 0.75rem auto;
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+		transition: all 0.3s ease;
+		text-align: center;
+		width: 100%;
+		max-width: 400px;
+	}
+	
+	.member-item:hover {
+		background: rgba(255, 255, 255, 0.6);
+		transform: translateY(-2px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	}
+
+	.member-info {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		flex: 1;
+		text-align: center;
+	}
+
+	.member-name {
+		color: black !important;
+		font-weight: 600;
+		font-size: 1rem;
+	}
+
+	/* Removed modal member avatar styling */
+
+	.leader-badge {
+		background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+		color: #000;
+		padding: 0.3rem 0.6rem;
+		border-radius: 15px;
+		font-size: 0.8rem;
+		font-weight: 600;
+		margin-left: 0.5rem;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	}
+
+	.team-dashboard {
+		padding: 4rem 0;
+		min-height: 100vh;
+		background: #f4f5ef;
+		border: 3px solid rgba(0, 0, 0, 0.747);
+	}
+
+	.dashboard-header {
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+
+	.dashboard-header h2 {
+		color: rgb(0, 0, 0);
+		margin-bottom: 1rem;
+		font-size: 2.5rem;
+	}
+
+	.dashboard-header p {
+		color: rgba(0, 0, 0, 0.8);
+		font-size: 1.2rem;
+	}
+
+	.dashboard-content {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.team-info-card {
+		grid-column: 1 / -1;
+		border: 1px solid black !important;
+	}
+
+	.team-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 2rem;
+	}
+
+	.team-header h3 {
+		color: rgb(0, 0, 0);
+		margin: 0;
+		font-size: 1.8rem;
+	}
+
+	.team-status {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.status-indicator {
+		width: 10px;
+		height: 10px;
+		background: #10b981;
+		border-radius: 50%;
+	}
+
+	.status-text {
+		color: #10b981;
+		font-weight: 500;
+	}
+
+	.team-details {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+	}
+
+	.detail-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.detail-label {
+		color: rgba(0, 0, 0, 0.7);
+		font-size: 0.9rem;
+	}
+
+	.detail-value {
+		color: rgb(0, 0, 0);
+		font-weight: 600;
+		font-size: 1.1rem;
+	}
+
+	.team-actions {
+		display: flex;
+		gap: 1rem;
+		justify-content: flex-end;
+	}
+
+	.team-members-card h3,
+	.submission-status-card h3 {
+		color: rgb(0, 0, 0);
+		margin-bottom: 1.5rem;
+		font-size: 1.4rem;
+	}
+
+	.members-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.member-item {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem;
+		background: rgba(255, 255, 255, 0.05);
+		border-radius: 12px;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.member-info {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.member-name {
+		color: black;
+		font-weight: 600;
+	}
+
+	.member-role {
+		color: black !important;
+		font-size: 0.8rem;
+	}
+
+	.leader-badge {
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		color: white;
+		padding: 0.25rem 0.75rem;
+		border-radius: 12px;
+		font-size: 0.8rem;
+		font-weight: 500;
+		align-self: flex-start;
+		margin-top: 0.25rem;
+	}
+
+	.submission-overview {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-bottom: 2rem;
+	}
+
+	.submission-item {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem;
+		background: rgba(255, 255, 255, 0.05);
+		border-radius: 12px;
+		border: 1px solid rgba(0, 0, 0, 0.712);
+	}
+
+	.submission-icon {
+		font-size: 1.5rem;
+	}
+
+	.submission-info {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.submission-label {
+		color: black;
+		font-weight: 500;
+	}
+
+	.submission-status {
+		font-size: 0.9rem;
+	}
+
+	.submission-status.uploaded {
+		color: #10b981;
+	}
+
+	.submission-status.not-uploaded {
+		color: rgba(0, 0, 0, 0.6);
+	}
+
+	.submission-actions {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding-top: 1rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.submission-deadline {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: rgba(0, 0, 0, 0.8);
+		font-size: 0.9rem;
+	}
+
+	.deadline-icon {
+		color: #f59e0b;
+	}
+
+	.no-team-message,
+	.error-message {
+		grid-column: 1 / -1;
+		text-align: center;
+		padding: 3rem;
+	}
+
+	.no-team-message h3,
+	.error-message h3 {
+		color: white;
+		margin-bottom: 1rem;
+		font-size: 1.8rem;
+	}
+
+	.no-team-message p,
+	.error-message p {
+		color: rgba(255, 255, 255, 0.8);
+		margin-bottom: 2rem;
+	}
+
+	.no-team-actions {
+		display: flex;
+		gap: 1rem;
+		justify-content: center;
+	}
+
+	.loading-state {
+		color: rgba(255, 255, 255, 0.6);
+		text-align: center;
+		padding: 2rem;
+	}
+
+	/* Card Height Adjustments */
+	.team-members-card,
+	.submission-status-card {
+		min-height: 320px;
+		max-height: 400px;
+		overflow-y: auto;
+		box-shadow: 0 4px 24px 0 rgba(0,0,0,0.12);
+		border: 1px solid rgba(255,255,255,0.08);
+		background: #f4f5ef;
+		border-radius: 20px;
+		padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.team-members-card h3,
+	.submission-status-card h3 {
+		margin-bottom: 1.2rem;
+	}
+	
+	/* Override body color for team members */
+	.team-members-card {
+		color: black !important;
+	}
+	
+	.team-members-card * {
+		color: black !important;
+	}
+	
+	/* Override body color for modal team members */
+	.modal-content {
+		color: black !important;
+	}
+	
+	.modal-content * {
+		color: black !important;
+	}
+	
+	/* Ensure all modal text is black */
+	.modal-content h3,
+	.modal-content h4,
+	.modal-content p,
+	.modal-content span,
+	.modal-content div {
+		color: black !important;
+	}
+	
+	/* Force black color for all member text */
+	body .team-members-card {
+		color: black !important;
+	}
+	
+	body .team-members-card * {
+		color: black !important;
+	}
+	
+	/* Most specific override */
+	body .team-members-card .member-item {
+		color: black !important;
+	}
+	
+	body .team-members-card .member-item * {
+		color: black !important;
+	}
+
+	.members-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.member-item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		background: rgba(255,255,255,0.04);
+		border-radius: 10px;
+		padding: 0.4rem 0.8rem;
+		color: black !important;
+	}
+
+	/* Removed member-avatar styles */
+	.member-info {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		color: black !important;
+	}
+	
+	.member-info * {
+		color: black !important;
+	}
+	.member-name {
+		color: black !important;
+		font-weight: 500;
+		font-size: 0.9rem;
+	}
+	.leader-badge {
+		background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+		color: #000;
+		padding: 0.1rem 0.5rem;
+		border-radius: 10px;
+		font-size: 0.7rem;
+		font-weight: 600;
+		margin-left: 0.5rem;
+	}
+	
+	.member-role {
+		color: black !important;
+		font-size: 0.8rem;
+	}
+	.no-members {
+		color: #aaa;
+		text-align: center;
+		padding: 1.5rem 0;
+	}
+
+	.submission-item {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		background: rgba(255,255,255,0.04);
+		border-radius: 12px;
+		padding: 0.75rem 1rem;
+		margin-bottom: 0.7rem;
+	}
+	.submission-label {
+		font-weight: 500;
+		color: #000;
+	}
+	.submission-status {
+		color: #666;
+		font-size: 0.95rem;
+	}
+
+	/* Chat Styles */
+	.team-chat-card {
+		grid-column: 1 / -1;
+		border: 1px solid black !important;
+		background: #f4f5ef;
+		border-radius: 20px;
+		padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+		margin-bottom: 1.5rem;
+		box-shadow: 0 4px 24px 0 rgba(0,0,0,0.12);
+		border: 1px solid rgba(255,255,255,0.08);
+		min-height: 400px;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.chat-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 1.5rem;
+		padding-bottom: 1rem;
+		border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+	}
+
+	.chat-header h3 {
+		color: black !important;
+		margin: 0;
+		font-size: 1.4rem;
+		font-weight: 700;
+	}
+
+	.chat-status {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.chat-status .status-indicator.online {
+		width: 8px;
+		height: 8px;
+		background: #10b981;
+		border-radius: 50%;
+		animation: pulse 2s infinite;
+	}
+
+	.chat-status .status-indicator.offline {
+		width: 8px;
+		height: 8px;
+		background: #6b7280;
+		border-radius: 50%;
+	}
+
+	@keyframes pulse {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.5; }
+	}
+
+	.chat-status .status-text {
+		color: #10b981;
+		font-weight: 500;
+		font-size: 0.9rem;
+	}
+
+	.chat-container {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		min-height: 300px;
+	}
+
+	.chat-messages {
+		flex: 1;
+		overflow-y: auto;
+		padding: 1rem 0;
+		margin-bottom: 1rem;
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.5);
+		max-height: 250px;
+	}
+
+	.chat-message {
+		margin-bottom: 1rem;
+		padding: 0 1rem;
+	}
+
+	.chat-message.own-message {
+		text-align: right;
+	}
+
+	.chat-message.other-message {
+		text-align: left;
+	}
+
+	.message-content {
+		display: inline-block;
+		max-width: 70%;
+		padding: 0.75rem 1rem;
+		border-radius: 18px;
+		background: rgba(255, 255, 255, 0.8);
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	}
+
+	.own-message .message-content {
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		color: white;
+		border-color: transparent;
+	}
+
+	.message-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 0.5rem;
+		font-size: 0.8rem;
+		opacity: 0.8;
+	}
+
+	.sender-name {
+		font-weight: 600;
+	}
+
+	.message-time {
+		font-size: 0.75rem;
+	}
+
+	.edited-indicator {
+		font-style: italic;
+		font-size: 0.7rem;
+	}
+
+	.message-text {
+		line-height: 1.4;
+		word-wrap: break-word;
+	}
+
+	.chat-input-container {
+		border-top: 1px solid rgba(0, 0, 0, 0.1);
+		padding-top: 1rem;
+	}
+
+	.chat-input-wrapper {
+		display: flex;
+		gap: 0.75rem;
+		align-items: center;
+		margin-bottom: 0.5rem;
+	}
+
+	.chat-input {
+		flex: 1;
+		padding: 0.75rem 1rem;
+		border: 2px solid rgba(0, 0, 0, 0.1);
+		border-radius: 25px;
+		background: rgba(255, 255, 255, 0.8);
+		color: black;
+		font-size: 0.95rem;
+		transition: all 0.3s ease;
+	}
+
+	.chat-input:focus {
+		outline: none;
+		border-color: #667eea;
+		background: white;
+		box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+	}
+
+	.chat-input::placeholder {
+		color: rgba(0, 0, 0, 0.5);
+	}
+
+	.chat-send-btn {
+		padding: 0.75rem 1.5rem;
+		border-radius: 25px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		white-space: nowrap;
+		transition: all 0.3s ease;
+	}
+
+	.chat-send-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+	}
+
+	.chat-char-count {
+		text-align: right;
+		font-size: 0.8rem;
+		color: #6b7280;
+		margin-top: 0.25rem;
+	}
+
+	.no-messages {
+		text-align: center;
+		padding: 2rem;
+		color: rgba(0, 0, 0, 0.6);
+		font-style: italic;
+	}
+
+	/* Responsive chat styles */
+	@media (max-width: 900px) {
+		.dashboard-content {
+			grid-template-columns: 1fr;
+		}
+		.team-members-card,
+		.submission-status-card,
+		.team-chat-card {
+			max-width: 100%;
+		}
+		
+		.message-content {
+			max-width: 85%;
+		}
+		
+		.chat-input-wrapper {
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+		
+		.chat-send-btn {
+			width: 100%;
+		}
+	}
+</style>

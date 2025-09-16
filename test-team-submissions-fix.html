@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Submissions Debug</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  </head>
+  <body>
+    <h1>Team Submissions Debug</h1>
+    <div id="results"></div>
+
+    <script>
+      // Initialize Supabase client
+      const supabase = createClient(
+        "https://rnwgojmxlvgrtnozxmlc.supabase.co",
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJud2dvam14bHZncnRub3p4bWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTAyNjU1MjksImV4cCI6MjA2NTg0MTUyOX0._gA3hl3QP1pDNUO-4s0ilGgkXot39-G4qt3IqeDlGHw"
+      );
+
+      const resultsDiv = document.getElementById("results");
+
+      async function debugTeamSubmissions() {
+        try {
+          // Test 1: Check authentication
+          console.log("Testing authentication...");
+          const {
+            data: { user },
+            error: authError,
+          } = await supabase.auth.getUser();
+
+          if (authError) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ Auth Error: ${authError.message}</p>`;
+            return;
+          }
+
+          if (!user) {
+            resultsDiv.innerHTML += `<p style="color: orange;">⚠️ No authenticated user found</p>`;
+            return;
+          }
+
+          resultsDiv.innerHTML += `<p style="color: green;">✅ User authenticated: ${user.email}</p>`;
+
+          // Test 2: Check user profile
+          console.log("Checking user profile...");
+          const { data: profile, error: profileError } = await supabase
+            .from("user_profiles")
+            .select("*")
+            .eq("user_id", user.id)
+            .single();
+
+          if (profileError) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ Profile Error: ${profileError.message}</p>`;
+            return;
+          }
+
+          if (!profile) {
+            resultsDiv.innerHTML += `<p style="color: orange;">⚠️ No user profile found</p>`;
+            return;
+          }
+
+          resultsDiv.innerHTML += `<p style="color: green;">✅ User profile found: ${profile.first_name} ${profile.last_name}</p>`;
+          resultsDiv.innerHTML += `<p>Team ID: ${
+            profile.team_id || "No team"
+          }</p>`;
+
+          if (!profile.team_id) {
+            resultsDiv.innerHTML += `<p style="color: orange;">⚠️ User is not part of a team</p>`;
+            return;
+          }
+
+          // Test 3: Try to access team_submissions with proper headers
+          console.log("Testing team_submissions access...");
+
+          // Method 1: Direct query with explicit headers
+          const { data: submissions1, error: error1 } = await supabase
+            .from("team_submissions")
+            .select("*")
+            .eq("team_id", profile.team_id);
+
+          if (error1) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ Direct query error: ${error1.message}</p>`;
+            resultsDiv.innerHTML += `<p>Error code: ${error1.code}</p>`;
+            resultsDiv.innerHTML += `<p>Error details: ${JSON.stringify(
+              error1
+            )}</p>`;
+          } else {
+            resultsDiv.innerHTML += `<p style="color: green;">✅ Direct query successful: ${
+              submissions1?.length || 0
+            } submissions found</p>`;
+          }
+
+          // Method 2: Using the submission_details view
+          console.log("Testing submission_details view...");
+          const { data: submissions2, error: error2 } = await supabase
+            .from("submission_details")
+            .select("*")
+            .eq("team_id", profile.team_id);
+
+          if (error2) {
+            resultsDiv.innerHTML += `<p style="color: red;">❌ View query error: ${error2.message}</p>`;
+            resultsDiv.innerHTML += `<p>Error code: ${error2.code}</p>`;
+          } else {
+            resultsDiv.innerHTML += `<p style="color: green;">✅ View query successful: ${
+              submissions2?.length || 0
+            } submissions found</p>`;
+          }
+
+          // Test 4: Check RLS policies
+          console.log("Checking RLS policies...");
+          const { data: policies, error: policyError } = await supabase
+            .rpc("get_policies", { table_name: "team_submissions" })
+            .catch(() => ({
+              data: null,
+              error: { message: "RPC function not available" },
+            }));
+
+          if (policyError) {
+            resultsDiv.innerHTML += `<p style="color: orange;">⚠️ Could not check policies: ${policyError.message}</p>`;
+          } else {
+            resultsDiv.innerHTML += `<p style="color: green;">✅ Policies check: ${
+              policies?.length || 0
+            } policies found</p>`;
+          }
+        } catch (error) {
+          resultsDiv.innerHTML += `<p style="color: red;">❌ Unexpected error: ${error.message}</p>`;
+          console.error("Debug error:", error);
+        }
+      }
+
+      // Run the debug
+      debugTeamSubmissions();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+---
+---
+<header class="header glass">
+	<nav class="nav">
+		<div class="container">
+			<div class="nav-content">
+				<div class="logo floating">
+					<img src="/hackthon data logo.png" alt="DataAnalyzer Pro" class="logo-img" />
+					<span class="logo-text">DataAnalyzer Pro</span>
+				</div>
+				<div class="nav-links">
+					<a href="#about" class="nav-link">About</a>
+					<a href="#tracks" class="nav-link">Tracks</a>
+					<a href="#prizes" class="nav-link">Prizes</a>
+					<a href="#register" class="nav-link btn-nav">Register</a>
+					<a href="/signup" class="nav-link btn-nav">Login</a>
+				</div>
+				<div class="mobile-menu-toggle">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+			</div>
+		</div>
+	</nav>
+</header>
+
+<style>
+	/* Light cream header + readable dark text */
+	.header{
+		position: fixed; top:0; left:0; right:0; z-index:1000;
+		background: rgba(244,245,239,0);               /* fully transparent */
+		-webkit-backdrop-filter: blur(20px);
+		backdrop-filter: blur(20px);
+		border-bottom: 1px solid rgba(14,17,17,.12);
+		transition: all .3s ease;
+	}
+
+	/* Opaque state when scrolled */
+	.header.scrolled{
+		background: rgba(244,245,239,.95);           /* nearly opaque when scrolled */
+	}
+
+	.nav{ padding: 1.5rem 0; }
+
+	.nav-content{ display:flex; justify-content:space-between; align-items:center; }
+
+	.logo{
+		display:flex; align-items:center; gap:1rem;
+		font-weight:800; font-size:1.5rem;
+		color:#0e1111 !important;                    /* dark text */
+		text-decoration:none;
+	}
+
+	.logo-img{
+		width:50px; height:50px; border-radius:12px;
+		filter: drop-shadow(0 4px 12px rgba(102,126,234,.3));
+		transition: transform .3s ease;
+	}
+	.logo:hover .logo-img{ transform: rotate(5deg) scale(1.1); }
+
+	.nav-links{ display:flex; gap:2.5rem; align-items:center; }
+
+	/* dark, readable links on light header */
+	.nav-link{
+		text-decoration:none;
+		color: rgba(14,17,17,.85) !important;
+		font-weight:500; font-size:1.1rem;
+		transition: all .3s ease; position:relative; padding:.5rem 0;
+	}
+	.nav-link::after{
+		content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
+		background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+		transition: width .3s ease;
+	}
+	.nav-link:hover{
+		color:#0e1111 !important;                    /* no white on hover */
+		transform: translateY(-2px);
+	}
+	.nav-link:hover::after{ width:100%; }
+
+	/* CTA buttons keep gradient, white text */
+	.btn-nav{
+		background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+		color:#fff !important;
+		padding:.75rem 1.5rem; border-radius:30px; font-weight:600;
+		box-shadow:0 4px 15px rgba(102,126,234,.3);
+	}
+	.btn-nav::after{ display:none; }
+	.btn-nav:hover{ transform: translateY(-2px) scale(1.05); box-shadow:0 8px 25px rgba(102,126,234,.4); }
+
+	/* Mobile toggle bars in dark color for light header */
+	.mobile-menu-toggle{ display:none; flex-direction:column; gap:4px; cursor:pointer; }
+	.mobile-menu-toggle span{
+		width:25px; height:3px; background:#0e1111; border-radius:2px; transition:all .3s ease;
+	}
+
+	@media (max-width:768px){
+		.nav-links{ display:none; }
+		.mobile-menu-toggle{ display:flex; }
+		.logo-text{ display:none; }
+	}
+</style>
+
+<script>
+	// Handle header transparency on scroll
+	function handleHeaderScroll() {
+		const header = document.querySelector('.header');
+		const scrollY = window.scrollY;
+		
+		// Add scrolled class when user scrolls down more than 50px
+		if (scrollY > 50) {
+			header.classList.add('scrolled');
+		} else {
+			header.classList.remove('scrolled');
+		}
+	}
+
+	// Add scroll event listener
+	window.addEventListener('scroll', handleHeaderScroll);
+	
+	// Call once on page load to set initial state
+	handleHeaderScroll();
+</script>

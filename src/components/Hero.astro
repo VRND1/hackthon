@@ -1,0 +1,279 @@
+---
+/**
+ * Split hero (video version) — with animated shimmer
+ * Assets expected in: src/assets/
+ */
+import heroVideo from '../assets/hack.mp4';
+
+import date from '../assets/date.png';
+import format from '../assets/format.png';
+import tool from '../assets/python.png';
+
+const heroVideoSrc = (heroVideo as any)?.src ?? heroVideo;
+const dateSrc   = (date as any)?.src ?? date;
+const formatSrc = (format as any)?.src ?? format;
+const toolSrc   = (tool as any)?.src ?? tool;
+---
+
+<section id="home" class="h-hero reveal">
+  <div class="h-wrap">
+    <div class="h-grid">
+      <!-- LEFT: your content -->
+      <div class="h-left">
+        <h1 class="h-title">
+          <span class="h-grad h-grad--anim">DataAnalyzer Pro</span><br />
+          <span class="h-grad h-grad--anim h-grad--delay">Hackathon 2025</span>
+        </h1>
+
+        <p class="h-tag">“Think Like an Analyst. Present Like a Pro.”</p>
+
+        <p class="h-desc">
+          A 48-hour virtual hackathon where aspiring data professionals turn raw data into
+          real-world insights — using the power of Python.
+        </p>
+
+        <div class="h-ctas">
+          <a href="#register" class="h-btn h-btn--primary h-btn--shimmer">Register Now</a>
+          <a href="#about" class="h-btn h-btn--outline h-btn--shimmer">Learn More</a>
+        </div>
+
+        <!-- Stats row: 48 / $500+ / Global -->
+        <div class="h-stats">
+          <div><div class="n">48</div><div class="l">HOURS</div></div>
+          <i></i>
+          <div><div class="n">$500+</div><div class="l">PRIZES</div></div>
+          <i></i>
+          <div><div class="n">Global</div><div class="l">COMMUNITY</div></div>
+        </div>
+
+        <!-- Info chips with imported PNG icons -->
+        <div class="h-info">
+          <div class="h-chip">
+            <img class="h-chip__icon-img" src={dateSrc} alt="Calendar" width="24" height="24" loading="lazy" decoding="async" />
+            <div class="h-chip__text">
+              <span class="h-chip__label">Date</span>
+              <span class="h-chip__value">October 24–25, 2025</span>
+            </div>
+          </div>
+
+          <div class="h-chip">
+            <img class="h-chip__icon-img" src={formatSrc} alt="Format" width="24" height="24" loading="lazy" decoding="async" />
+            <div class="h-chip__text">
+              <span class="h-chip__label">Format</span>
+              <span class="h-chip__value">100% Virtual</span>
+            </div>
+          </div>
+
+          <div class="h-chip">
+            <img class="h-chip__icon-img" src={toolSrc} alt="Python tool" width="24" height="24" loading="lazy" decoding="async" />
+            <div class="h-chip__text">
+              <span class="h-chip__label">Tools</span>
+              <span class="h-chip__value"><code>Python Only</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: visual card (video) -->
+      <figure class="h-visual reveal" aria-hidden="true">
+        <video
+          src={heroVideoSrc}
+          class="h-media"
+          autoplay
+          muted
+          loop
+          playsinline
+          onerror="this.closest('.h-visual').classList.add('is-fallback'); this.remove();"
+        ></video>
+        <i class="h-visual__shine" aria-hidden="true"></i>
+      </figure>
+    </div>
+  </div>
+
+  <!-- soft animated glow dots -->
+  <div class="h-glow h-glow--a"></div>
+  <div class="h-glow h-glow--b"></div>
+</section>
+
+<style>
+  :root{
+    --cream:#f4f5ef;
+    --ink:#0d1111;
+    --muted:#5b6168;
+    --line:rgba(13,17,17,.14);
+    --grad-a:#8b5cf6;
+    --grad-b:#6366f1;
+  }
+
+  .h-hero{ position:relative; background:var(--cream); color:var(--ink);
+    padding:6.25rem 0 4.5rem; scroll-margin-top:90px; overflow:hidden; }
+  .h-wrap{ max-width:1200px; margin:0 auto; padding:0 1.25rem; box-sizing:border-box; }
+
+  .h-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:3.25rem; align-items:center; }
+  .h-left{ max-width:720px; }
+
+  .h-title{
+    text-transform:uppercase; font-weight:900; letter-spacing:.5px; line-height:1.06;
+    font-size:clamp(2.2rem,5.6vw,4.5rem); margin:0 0 1rem 0;
+  }
+
+  /* ====== animated gradient on heading ====== */
+  #home .h-title .h-grad{
+    display:inline-block;
+    background-image:
+      linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 50%, var(--grad-a) 100%),
+      linear-gradient(100deg, rgba(255,255,255,0) 46%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 54%);
+    background-size: 220% 100%, 220% 100%;
+    background-position: 0% 0%, -140% 0%;
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent !important; -webkit-text-fill-color:transparent !important;
+    filter: drop-shadow(0 0 0 transparent);
+    animation: heading-pan 7s linear infinite, heading-shimmer 2.2s ease-in-out infinite;
+    will-change: background-position;
+  }
+  #home .h-title .h-grad.h-grad--delay{ animation-delay:.15s,.35s; }
+  @keyframes heading-pan{ 0%{background-position:0% 0%,-140% 0%} 100%{background-position:200% 0%,-140% 0%} }
+  @keyframes heading-shimmer{ 0%{background-position:0% 0%,-140% 0%} 55%,100%{background-position:0% 0%,140% 0%} }
+
+  .h-tag{ font-size:clamp(1.05rem,2vw,1.25rem); margin:0 0 1rem 0; font-weight:800; color:#000 !important; }
+  .h-desc{ font-size:clamp(1rem,1.6vw,1.15rem); line-height:1.75; color:var(--muted); margin:0 0 1.6rem 0; max-width:48ch; }
+
+  .h-ctas{ display:flex; gap:.9rem; flex-wrap:wrap; margin-bottom:1.1rem; }
+  .h-btn{
+    position:relative; overflow:hidden;
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:.95rem 1.35rem; border-radius:12px; font-weight:900; text-decoration:none;
+    border:1.5px solid transparent; line-height:1; transition:transform .18s, box-shadow .18s, background-color .18s, color .18s;
+    will-change: transform, box-shadow;
+  }
+  .h-btn--primary{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    color:#fff; border:none; box-shadow:0 10px 22px rgba(0,0,0,.18);
+  }
+  .h-btn--outline{ background:transparent; color:var(--ink); border-color:var(--ink); }
+  .h-btn--primary:hover{ transform:translateY(-1px); box-shadow:0 16px 28px rgba(0,0,0,.22); }
+  .h-btn--outline:hover{ background:#fff; }
+
+  /* button shimmer */
+  .h-btn--shimmer::after{
+    content:""; position:absolute; inset:-2px; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+    transform:translateX(-130%); animation:btn-shine 2.1s ease-in-out infinite; mix-blend-mode:screen;
+  }
+  @keyframes btn-shine{ 0%{transform:translateX(-130%)} 60%,100%{transform:translateX(130%)} }
+
+  /* ====== visual card (RECTANGULAR & full video visible) ====== */
+  .h-visual{
+    margin:0; position:relative; border-radius:22px; overflow:hidden;
+    background:linear-gradient(180deg,#e9e2d7,#d9cfc3);
+    border:1px solid var(--line);
+    box-shadow:0 24px 46px rgba(0,0,0,.12), inset 0 0 0 1px rgba(255,255,255,.25);
+    transform-style:preserve-3d; transition:box-shadow .25s ease, transform .25s ease;
+
+    /* make the frame a 16:9 rectangle */
+    aspect-ratio: 16 / 9;
+  }
+
+  /* video fills the frame WITHOUT cropping (letterboxed if needed) */
+  .h-visual .h-media{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:contain;
+    background:#000; /* neat letterbox bars on sides if aspect differs */
+    display:block;
+  }
+
+  .h-visual__shine{
+    position:absolute; inset:-12% -60%; pointer-events:none;
+    background:linear-gradient(78deg, transparent 44%, rgba(255,255,255,.45) 50%, transparent 56%);
+    transform:translateX(-65%) rotate(8deg);
+    animation: card-shine 5.2s ease-in-out infinite; opacity:.35;
+  }
+  @keyframes card-shine{ 0%{transform:translateX(-65%) rotate(8deg);opacity:.18}
+                         40%{opacity:.45}
+                         100%{transform:translateX(65%) rotate(8deg);opacity:.18} }
+
+  /* fallback if video 404s or fails */
+  .h-visual.is-fallback{
+    background:
+      radial-gradient(1200px 700px at 70% 20%, rgba(99,102,241,.18), transparent 60%),
+      radial-gradient(900px 600px at 30% 80%, rgba(139,92,246,.18), transparent 60%),
+      linear-gradient(180deg,#ece4d9,#d8cdc1);
+  }
+  .h-visual.is-fallback::before{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(0deg, rgba(255,255,255,.35), rgba(255,255,255,0)),
+                repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px);
+    mix-blend-mode:soft-light; pointer-events:none;
+  }
+
+  /* Stats row & chips (unchanged) */
+  .h-stats{ display:flex; align-items:center; justify-content:flex-start; gap:2.2rem; margin:.6rem 0 1.2rem; }
+  .h-stats .n{ font-weight:900; font-size:2rem; color:var(--ink) }
+  .h-stats .l{ color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-weight:800; font-size:.9rem }
+  .h-stats i{ width:1px; height:36px; background:rgba(0,0,0,.2); display:inline-block }
+
+  .h-info{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:.4rem }
+  .h-chip{
+    display:grid; grid-template-columns:auto 1fr; align-items:center; gap:.65rem;
+    padding:.85rem .95rem; border-radius:12px; background:#ffffffcc; border:1px solid var(--line);
+    box-shadow:0 8px 20px rgba(0,0,0,.05)
+  }
+  .h-chip__icon-img{ width:22px; height:22px; display:block; object-fit:contain; }
+  .h-chip__label{ display:block; font-size:.8rem; color:#7a8086; font-weight:700; letter-spacing:.3px }
+  .h-chip__value{ display:block; font-size:1rem; color:var(--ink); font-weight:800 }
+  .h-chip code{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800 }
+
+  /* ambient glows */
+  .h-glow{ position:absolute; filter:blur(30px); opacity:.45; pointer-events:none }
+  .h-glow--a{ width:340px; height:340px; border-radius:50%; background:radial-gradient(circle at 30% 30%, rgba(99,102,241,.4), transparent 60%); left:-80px; top:120px; animation:h-drift 12s linear infinite }
+  .h-glow--b{ width:260px; height:260px; border-radius:50%; background:radial-gradient(circle at 70% 70%, rgba(139,92,246,.35), transparent 60%); right:-60px; bottom:40px; animation:h-drift 14s linear infinite reverse }
+  @keyframes h-drift{ 0%{transform:translate(0,0)} 50%{transform:translate(10px,-8px)} 100%{transform:translate(0,0)} }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease }
+  .reveal.in{ opacity:1; transform:none }
+
+  /* responsive */
+  @media (max-width:1024px){
+    .h-grid{ grid-template-columns:1fr; gap:2rem }
+    .h-visual{ order:2 }
+    .h-left{ order:1 }
+    .h-info{ grid-template-columns:1fr }
+    .h-stats{ justify-content:center }
+  }
+
+  /* Motion safety */
+  @media (prefers-reduced-motion: reduce){
+    #home .h-title .h-grad{ animation:none !important; }
+    .h-btn--shimmer::after{ animation:none !important; display:none; }
+    .h-visual__shine{ animation:none !important; opacity:0 !important; }
+    .h-glow{ animation:none !important; }
+    .reveal{ transition:none !important; opacity:1 !important; transform:none !important; }
+  }
+  
+</style>
+
+<script is:inline>
+  // Reveal on scroll - prevent multiple execution
+  if (!window.heroScriptLoaded) {
+    window.heroScriptLoaded = true;
+    
+    const intersectionObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>intersectionObserver.observe(el));
+
+  // Subtle tilt parallax on the visual card
+  const card = document.querySelector('.h-visual');
+  if(card){
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateX(${-y*8}deg) rotateY(${x*8}deg)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateX(0) rotateY(0)'; });
+  }
+  }
+</script>

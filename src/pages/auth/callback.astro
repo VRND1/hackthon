@@ -1,0 +1,95 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Authentication - DataAnalyzer Pro Hackathon 2025">
+  <div class="auth-callback">
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <h2>Completing authentication...</h2>
+      <p>Please wait while we complete your sign-in process.</p>
+    </div>
+  </div>
+
+  <script>
+    // Handle OAuth callback
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Wait for Supabase to be available
+        const waitForSupabase = () => {
+          if (window.supabase) {
+            handleAuthCallback();
+          } else {
+            setTimeout(waitForSupabase, 100);
+          }
+        };
+        waitForSupabase();
+      } catch (error) {
+        console.error('Auth callback error:', error);
+        window.location.href = '/signup?error=auth_failed';
+      }
+    });
+
+    async function handleAuthCallback() {
+      try {
+        const { data, error } = await window.supabase.auth.getSession();
+        
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+          // User is authenticated, redirect to profile
+          window.location.href = '/profile';
+        } else {
+          // No session found, redirect to signup
+          window.location.href = '/signup?error=no_session';
+        }
+      } catch (error) {
+        console.error('Session check failed:', error);
+        window.location.href = '/signup?error=session_check_failed';
+      }
+    }
+  </script>
+</Layout>
+
+<style>
+  .auth-callback {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .loading-container {
+    text-align: center;
+    color: white;
+    padding: 2rem;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 2rem;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    opacity: 0.8;
+    font-size: 1rem;
+  }
+</style> 

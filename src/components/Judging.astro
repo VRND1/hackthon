@@ -1,0 +1,276 @@
+---
+import judging from '../assets/Judging Criteria1.png';
+
+const judgingSrc = (judging as any)?.src ?? judging;
+---
+<section id="judging" class="section">
+  <div class="container">
+    <div class="judging-content">
+      <div class="judging-info">
+        <!-- Title with imported icon instead of emoji -->
+        <h2 class="jc-title">
+          <img class="jc-title__icon" src={judgingSrc} alt="" decoding="async" />
+          Judging Criteria
+        </h2>
+
+        <p>Your submission will be evaluated based on these key factors that define exceptional data analysis:</p>
+
+        <div class="criteria-list">
+          <div class="criteria-item">
+            <div class="criteria-icon">💡</div>
+            <div class="criteria-content">
+              <h4>Clarity & Depth of Insight</h4>
+              <p>How well do you extract and communicate meaningful insights from the data?</p>
+              <div class="criteria-weight">Weight: 25%</div>
+            </div>
+          </div>
+
+          <div class="criteria-item">
+            <div class="criteria-icon">🎨</div>
+            <div class="criteria-content">
+              <h4>Creativity in Data Storytelling</h4>
+              <p>How innovative and engaging is your approach to presenting data narratives?</p>
+              <div class="criteria-weight">Weight: 20%</div>
+            </div>
+          </div>
+
+          <div class="criteria-item">
+            <div class="criteria-icon">🌍</div>
+            <div class="criteria-content">
+              <h4>Real-world Applicability</h4>
+              <p>How practical and actionable are your insights for real-world scenarios?</p>
+              <div class="criteria-weight">Weight: 25%</div>
+            </div>
+          </div>
+
+          <div class="criteria-item">
+            <div class="criteria-icon">📊</div>
+            <div class="criteria-content">
+              <h4>Presentation Quality</h4>
+              <p>How well-structured and professional is your final presentation?</p>
+              <div class="criteria-weight">Weight: 20%</div>
+            </div>
+          </div>
+
+          <div class="criteria-item">
+            <div class="criteria-icon">✨</div>
+            <div class="criteria-content">
+              <h4>Simplicity & Elegance</h4>
+              <p>How effectively do you balance complexity with clarity and elegance?</p>
+              <div class="criteria-weight">Weight: 10%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="why-join">
+          <h2>📢 Why You Should Join</h2>
+          <div class="benefits-list">
+            <div class="benefit">
+              <span class="benefit-icon">🧠</span>
+              <div class="benefit-text">
+                <span class="benefit-title">Strengthen Your Skills</span>
+                <span class="benefit-desc">Enhance analytical thinking</span>
+              </div>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon">🌎</span>
+              <div class="benefit-text">
+                <span class="benefit-title">Global Community</span>
+                <span class="benefit-desc">Connect with data professionals</span>
+              </div>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon">💼</span>
+              <div class="benefit-text">
+                <span class="benefit-title">Career Recognition</span>
+                <span class="benefit-desc">Showcase your talent</span>
+              </div>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon">🚀</span>
+              <div class="benefit-text">
+                <span class="benefit-title">Be a Founder</span>
+                <span class="benefit-desc">Join our journey from day one</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="judging-panel">
+          <h3>👨‍💼 Expert Judges</h3>
+          <div class="judges-info">
+            <div class="judge-item">
+              <div class="judge-avatar">👨‍💻</div>
+              <div class="judge-details">
+                <span class="judge-name">Industry Experts</span>
+                <span class="judge-role">Data Science Leaders</span>
+              </div>
+            </div>
+            <div class="judge-item">
+              <div class="judge-avatar">👩‍🔬</div>
+              <div class="judge-details">
+                <span class="judge-name">Academic Panel</span>
+                <span class="judge-role">Research Professionals</span>
+              </div>
+            </div>
+            <div class="judge-item">
+              <div class="judge-avatar">🏢</div>
+              <div class="judge-details">
+                <span class="judge-name">DataAnalyzer Pro</span>
+                <span class="judge-role">Founding Team</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Hard overrides to ensure light background + dark text INSIDE this section only -->
+<style is:global>
+  #judging{
+    --bg:#f4f5ef;
+    --surface:#ffffff;
+    --surface-subtle:#fffdf8;
+    --text:#0e1111;
+    --muted:#5b6168;
+    --border:rgba(14,17,17,.14);
+    --accent1:#667eea;
+    --accent2:#764ba2;
+    --accentSoft:rgba(102,126,234,.10);
+    --accentSoftStrong:rgba(102,126,234,.20);
+    --shadow:0 6px 24px rgba(15,23,42,.06);
+    background:var(--bg) !important;
+  }
+
+  #judging h1,#judging h2,#judging h3,#judging h4,#judging h5,#judging h6{
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    background:none !important;
+    mix-blend-mode:normal !important;
+    filter:none !important;
+    opacity:1 !important;
+  }
+  #judging p,#judging li,#judging .judge-role,#judging .benefit-desc,#judging .judging-info > p{
+    color:var(--muted) !important;
+  }
+</style>
+
+<style>
+  /* Layout */
+  #judging .judging-content{
+    display:grid; grid-template-columns:2fr 1fr; gap:4rem; align-items:start;
+  }
+  @media (max-width:768px){
+    #judging .judging-content{ grid-template-columns:1fr; gap:2rem; }
+  }
+
+  
+  /* Title + icon */
+#judging .jc-title{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  margin-bottom:1.2rem;
+  font-size:clamp(1.8rem,4.6vw,2.4rem);
+  font-weight:900;
+}
+
+/* ✅ match the Hackathon Tracks icon behavior */
+#judging .jc-title__icon{
+  width:28px;
+  height:28px;
+  display:inline-block;
+  vertical-align:middle;
+  object-fit:contain;
+  margin-right:.45rem;    /* optional if you keep gap above */
+  image-rendering:-webkit-optimize-contrast;
+}
+
+
+/* Ensure the title lays out icon + text nicely */
+#judging .jc-title{
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+/* If you still want it even smaller on big screens, keep this. Otherwise you can remove it. */
+@media (min-width:1024px){
+  #judging .jc-title__icon{ width:1em; height:1em; }
+}
+
+
+  /* Intro */
+  #judging .judging-info > p{ margin-bottom:2rem; font-size:clamp(1rem,1.6vw,1.1rem); line-height:1.7; }
+
+  /* Criteria cards */
+  #judging .criteria-list{ display:flex; flex-direction:column; gap:1rem; }
+  #judging .criteria-item{
+    display:flex; gap:1rem; padding:1.25rem 1.35rem; border-radius:16px;
+    background:var(--surface-subtle); border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    position:relative; overflow:hidden;
+  }
+  #judging .criteria-item::before{
+    content:""; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    opacity:0; transition:opacity .18s ease;
+  }
+  #judging .criteria-item:hover{ transform:translateY(-3px); border-color:var(--accentSoftStrong); background:#fff6ea; box-shadow:0 12px 28px rgba(0,0,0,.08); }
+  #judging .criteria-item:hover::before{ opacity:1; }
+
+  #judging .criteria-icon{
+    font-size:1.9rem; width:42px; height:42px; display:grid; place-items:center; flex-shrink:0;
+    background:#f1f4ff; border:1px solid var(--border); border-radius:10px;
+  }
+  #judging .criteria-content h4{ margin:.1rem 0 .25rem; font-size:1.08rem; font-weight:900; color:var(--text); }
+  #judging .criteria-content p{ margin:0 0 .5rem; color:var(--muted); }
+  #judging .criteria-weight{
+    display:inline-block; font-weight:800; font-size:.86rem;
+    background:var(--accentSoft); border:1px solid var(--accentSoftStrong);
+    color:#4338ca; border-radius:999px; padding:.35rem .7rem;
+  }
+
+  /* Sidebar cards */
+  #judging .sidebar{ display:flex; flex-direction:column; gap:1rem; }
+  #judging .why-join, #judging .judging-panel{
+    background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
+    padding:1.4rem 1.25rem;
+  }
+  #judging .why-join{ position:sticky; top:2rem; }
+  @media (max-width:768px){ #judging .why-join{ position:static; } }
+
+  #judging .why-join h2{ margin:0 0 .9rem; font-size:1.4rem; font-weight:900; }
+  #judging .benefits-list{ display:flex; flex-direction:column; gap:.8rem; }
+  #judging .benefit{
+    display:flex; gap:.8rem; align-items:center; background:var(--surface-subtle);
+    border:1px solid var(--border); border-radius:14px; padding:1rem;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    box-shadow:0 8px 18px rgba(0,0,0,.05);
+  }
+  #judging .benefit:hover{ transform:translateY(-2px); background:#fff6ea; border-color:var(--accentSoftStrong); box-shadow:0 12px 24px rgba(0,0,0,.08); }
+  #judging .benefit-icon{
+    font-size:1.35rem; width:36px; height:36px; display:grid; place-items:center; flex-shrink:0;
+    background:#f6f7ff; border:1px solid var(--border); border-radius:10px;
+  }
+  #judging .benefit-title{ font-weight:900; color:var(--text); }
+  #judging .benefit-desc{ color:var(--muted); }
+
+  /* Judges */
+  #judging .judging-panel h3{ margin:0 0 .9rem; font-size:1.25rem; font-weight:900; }
+  #judging .judges-info{ display:flex; flex-direction:column; gap:.8rem; }
+  #judging .judge-item{
+    display:flex; align-items:center; gap:.85rem; background:var(--surface-subtle);
+    border:1px solid var(--border); border-radius:12px; padding:.9rem;
+  }
+  #judging .judge-avatar{
+    font-size:1.4rem; width:44px; height:44px; display:grid; place-items:center;
+    background:var(--accentSoft); border:2px solid var(--accentSoftStrong); border-radius:50%; color:#4f46e5;
+  }
+  #judging .judge-name{ font-weight:700; color:var(--text); }
+  #judging .judge-role{ color:var(--muted); }
+</style>

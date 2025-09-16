@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Send Emails to Existing Users</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .container {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .success {
+        background: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .info {
+        background: #d1ecf1;
+        color: #0c5460;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .user-list {
+        max-height: 300px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin: 10px 0;
+      }
+      .user-item {
+        padding: 5px;
+        border-bottom: 1px solid #eee;
+      }
+      .user-item:last-child {
+        border-bottom: none;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      .progress {
+        background: #e9ecef;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .progress-bar {
+        background: #007bff;
+        height: 20px;
+        transition: width 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📧 Send Welcome Emails to Existing Users</h1>
+
+    <div class="container">
+      <h3>Step 1: Get Users from Database</h3>
+      <button onclick="loadUsers()">Load Registered Users</button>
+      <button onclick="checkTables()">Check Available Tables</button>
+      <div id="userCount"></div>
+      <div id="userList" class="user-list"></div>
+    </div>
+
+    <div class="container">
+      <h3>Step 2: Customize Email Content</h3>
+      <label>Hackathon Name:</label>
+      <input
+        type="text"
+        id="hackathonName"
+        value="DataAnalyzer Pro Hackathon 2025"
+      />
+
+      <label>Event Date:</label>
+      <input type="text" id="eventDate" value="February 15-17, 2025" />
+
+      <label>Discord Link:</label>
+      <input
+        type="text"
+        id="discordLink"
+        value="https://discord.gg/data-hackathon-2025"
+      />
+
+      <label>Custom Message (optional):</label>
+      <textarea
+        id="customMessage"
+        placeholder="Add any additional message..."
+      ></textarea>
+    </div>
+
+    <div class="container">
+      <h3>Step 3: Send Emails</h3>
+      <button onclick="sendEmailsToAll()" id="sendBtn" disabled>
+        Send Emails to All Users
+      </button>
+      <button onclick="sendTestEmail()">Send Test Email to Yourself</button>
+
+      <div class="progress" id="progressContainer" style="display: none">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div id="results"></div>
+    </div>
+
+    <script>
+      let users = [];
+      let currentUser = null;
+
+      // Initialize Supabase client
+      const supabaseUrl = "https://rnwgojmxlvgrtnozxmlc.supabase.co";
+      const supabaseKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJud2dvam14bHZncnRub3p4bWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTAyNjU1MjksImV4cCI6MjA2NTg0MTUyOX0._gA3hl3QP1pDNUO-4s0ilGgkXot39-G4qt3IqeDlGHw";
+
+      async function loadUsers() {
+        try {
+          document.getElementById("userCount").innerHTML =
+            '<div class="info">Loading users...</div>';
+
+          // Try to get users from hackathon_registrations table first
+          const response = await fetch(
+            `${supabaseUrl}/rest/v1/hackathon_registrations?select=*`,
+            {
+              headers: {
+                apikey: supabaseKey,
+                "Content-Type": "application/json",
+              },
+            }
+          );
+
+          if (response.ok) {
+            users = await response.json();
+            displayUsers();
+          } else {
+            // Try user_profiles table as fallback
+            const altResponse = await fetch(
+              `${supabaseUrl}/rest/v1/user_profiles?select=*`,
+              {
+                headers: {
+                  apikey: supabaseKey,
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+
+            if (altResponse.ok) {
+              users = await altResponse.json();
+              displayUsers();
+            } else {
+              throw new Error(
+                "Could not load users from database. Check if tables exist."
+              );
+            }
+          }
+        } catch (error) {
+          document.getElementById(
+            "userCount"
+          ).innerHTML = `<div class="error">Error loading users: ${error.message}</div>`;
+          console.error("Error loading users:", error);
+        }
+      }
+
+      function displayUsers() {
+        const userCount = document.getElementById("userCount");
+        const userList = document.getElementById("userList");
+
+        userCount.innerHTML = `<div class="success">Found ${users.length} registered users</div>`;
+
+        let html = "";
+        users.forEach((user, index) => {
+          const email = user.email || user.user_email;
+          const name =
+            user.name || user.first_name + " " + user.last_name || "Unknown";
+          const team = user.team_name || "No team";
+
+          html += `
+                    <div class="user-item">
+                        <strong>${
+                          index + 1
+                        }.</strong> ${name} (${email}) - Team: ${team}
+                    </div>
+                `;
+        });
+
+        userList.innerHTML = html;
+        document.getElementById("sendBtn").disabled = false;
+      }
+
+      async function sendEmailsToAll() {
+        if (users.length === 0) {
+          alert("Please load users first!");
+          return;
+        }
+
+        const hackathonName = document.getElementById("hackathonName").value;
+        const eventDate = document.getElementById("eventDate").value;
+        const discordLink = document.getElementById("discordLink").value;
+        const customMessage = document.getElementById("customMessage").value;
+
+        const progressContainer = document.getElementById("progressContainer");
+        const progressBar = document.getElementById("progressBar");
+        const results = document.getElementById("results");
+
+        progressContainer.style.display = "block";
+        results.innerHTML =
+          '<div class="info">Starting to send emails...</div>';
+
+        let successCount = 0;
+        let errorCount = 0;
+        let resultsHtml = "";
+
+        for (let i = 0; i < users.length; i++) {
+          const user = users[i];
+          const progress = ((i + 1) / users.length) * 100;
+          progressBar.style.width = progress + "%";
+
+          try {
+            const email = user.email || user.user_email;
+            const name =
+              user.name ||
+              user.first_name + " " + user.last_name ||
+              "Participant";
+            const teamName = user.team_name;
+
+            const response = await fetch(
+              `${supabaseUrl}/functions/v1/send-welcome-email?v=${Date.now()}`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${supabaseKey}`,
+                },
+                body: JSON.stringify({
+                  user_email: email,
+                  user_name: name,
+                  team_name: teamName,
+                  hackathon_name: hackathonName,
+                  event_date: eventDate,
+                  discord_link: discordLink,
+                  custom_message: customMessage,
+                }),
+              }
+            );
+
+            const result = await response.json();
+
+            if (result.success) {
+              successCount++;
+              resultsHtml += `<div class="success">✅ Sent to ${name} (${email})</div>`;
+            } else {
+              errorCount++;
+              resultsHtml += `<div class="error">❌ Failed to send to ${name} (${email}): ${result.error}</div>`;
+            }
+          } catch (error) {
+            errorCount++;
+            resultsHtml += `<div class="error">❌ Error sending to ${
+              user.email || "unknown"
+            }: ${error.message}</div>`;
+          }
+
+          // Update results every 5 emails
+          if ((i + 1) % 5 === 0 || i === users.length - 1) {
+            results.innerHTML = resultsHtml;
+          }
+
+          // Small delay to avoid rate limiting
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+
+        results.innerHTML = `
+                <div class="info">
+                    <h3>📊 Email Sending Complete!</h3>
+                    <p>✅ Successfully sent: ${successCount} emails</p>
+                    <p>❌ Failed: ${errorCount} emails</p>
+                    <p>📧 Total processed: ${users.length} users</p>
+                </div>
+                ${resultsHtml}
+            `;
+      }
+
+      async function checkTables() {
+        const tables = [
+          "hackathon_registrations",
+          "user_profiles",
+          "registrations",
+          "users",
+        ];
+        let results = '<div class="info"><h4>Checking available tables:</h4>';
+
+        for (const table of tables) {
+          try {
+            const response = await fetch(
+              `${supabaseUrl}/rest/v1/${table}?select=count`,
+              {
+                headers: {
+                  apikey: supabaseKey,
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+
+            if (response.ok) {
+              const data = await response.json();
+              results += `<div class="success">✅ Table "${table}" exists (${data.length} records)</div>`;
+            } else {
+              results += `<div class="error">❌ Table "${table}" not found</div>`;
+            }
+          } catch (error) {
+            results += `<div class="error">❌ Error checking table "${table}": ${error.message}</div>`;
+          }
+        }
+
+        results += "</div>";
+        document.getElementById("userCount").innerHTML = results;
+      }
+
+      async function sendTestEmail() {
+        const email = prompt("Enter your email address for testing:");
+        if (!email) return;
+
+        const hackathonName = document.getElementById("hackathonName").value;
+        const eventDate = document.getElementById("eventDate").value;
+        const discordLink = document.getElementById("discordLink").value;
+
+        try {
+          const response = await fetch(
+            `${supabaseUrl}/functions/v1/send-welcome-email?v=${Date.now()}`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${supabaseKey}`,
+              },
+              body: JSON.stringify({
+                user_email: email,
+                user_name: "Test User",
+                team_name: "Test Team",
+                hackathon_name: hackathonName,
+                event_date: eventDate,
+                discord_link: discordLink,
+              }),
+            }
+          );
+
+          const result = await response.json();
+
+          if (result.success) {
+            document.getElementById("results").innerHTML = `
+                        <div class="success">
+                            ✅ Test email sent successfully to ${email}!<br>
+                            Message ID: ${result.messageId}<br>
+                            Check your inbox (and spam folder).
+                        </div>
+                    `;
+          } else {
+            document.getElementById("results").innerHTML = `
+                        <div class="error">❌ Failed to send test email: ${result.error}</div>
+                    `;
+          }
+        } catch (error) {
+          document.getElementById("results").innerHTML = `
+                    <div class="error">❌ Error: ${error.message}</div>
+                `;
+        }
+      }
+    </script>
+  </body>
+</html>

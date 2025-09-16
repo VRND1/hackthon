@@ -1,0 +1,181 @@
+---
+// Team Dashboard Page
+import Layout from '../layouts/Layout.astro';
+import TeamDashboardComponent from '../components/TeamDashboard.astro';
+---
+
+<Layout title="Team Dashboard">
+  <div class="team-dashboard-section">
+    <!-- <div class="particles"></div>
+    <div class="team-dashboard-badge">
+      <h1 class="team-dashboard-title">🏆 Team Dashboard</h1>
+      <p class="team-dashboard-subtitle">Manage your hackathon team and submissions</p>
+    </div> -->
+    
+    <div class="team-dashboard-content">
+      <TeamDashboardComponent />
+    </div>
+  </div>
+</Layout>
+
+
+
+<style>
+  .team-dashboard-section {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+
+  .team-dashboard-badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+  }
+
+  .team-dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient 3s ease infinite;
+    margin: 0 0 0.5rem 0;
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .team-dashboard-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-weight: 300;
+  }
+
+  .team-dashboard-content {
+    background: #f4f5ef;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+  }
+
+  /* Global overrides for team dashboard */
+  .team-dashboard-content h1,
+  .team-dashboard-content h2,
+  .team-dashboard-content h3 {
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .team-dashboard-content .team-info,
+  .team-dashboard-content .team-members,
+  .team-dashboard-content .submission-status {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .team-dashboard-content button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 0.5rem;
+  }
+
+  .team-dashboard-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .team-dashboard-content input,
+  .team-dashboard-content textarea {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .team-dashboard-content input::placeholder,
+  .team-dashboard-content textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .team-dashboard-content .member-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .team-dashboard-content .submission-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .team-dashboard-content .status-complete {
+    color: #4ecdc4;
+    font-weight: 600;
+  }
+
+  .team-dashboard-content .status-pending {
+    color: #ff6b6b;
+    font-weight: 600;
+  }
+</style> 
